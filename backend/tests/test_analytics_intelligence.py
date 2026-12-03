@@ -13,7 +13,7 @@ from src.services.analytics.prediction_engine import PredictionEngine
 from src.services.analytics.recommendation_intel import RecommendationIntelligence
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_navy_body_fat_male(db_session: AsyncSession) -> None:
     """Verifies that the Navy Body Fat formula yields correct metric density outputs for males."""
     if db_session is None:
@@ -47,7 +47,7 @@ async def test_navy_body_fat_male(db_session: AsyncSession) -> None:
     assert bf < 30.0  # standard male body fat range
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_navy_body_fat_female(db_session: AsyncSession) -> None:
     """Verifies that the Navy Body Fat formula yields correct metric density outputs for females."""
     if db_session is None:
@@ -81,7 +81,7 @@ async def test_navy_body_fat_female(db_session: AsyncSession) -> None:
     assert bf < 40.0  # standard female body fat range
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_predictions_weight_trend(db_session: AsyncSession) -> None:
     """Verifies that weight trends forecasting compiles a 30 day forecast list."""
     if db_session is None:
@@ -106,7 +106,7 @@ async def test_predictions_weight_trend(db_session: AsyncSession) -> None:
     assert "confidence_low" in trend[0]
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_recommendations_and_swaps(db_session: AsyncSession) -> None:
     """Tests healthy swaps and remaining caloric suggests builder."""
     if db_session is None:
@@ -126,7 +126,7 @@ async def test_recommendations_and_swaps(db_session: AsyncSession) -> None:
     assert swaps[0]["original"] == "White Rice"
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_analytics_endpoints(
     client: AsyncClient, db_session: AsyncSession
 ) -> None:

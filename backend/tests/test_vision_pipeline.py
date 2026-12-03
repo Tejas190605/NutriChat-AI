@@ -11,7 +11,7 @@ from src.services.vision.pipeline import ImageUploadPipeline, VisionOCRPipeline
 from src.services.vision.tasks import async_process_food_image
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_image_upload_pipeline(db_session: AsyncSession) -> None:
     """Verifies that ImageUploadPipeline resizes, uploads, and logs records successfully."""
     if db_session is None:
@@ -39,7 +39,7 @@ async def test_image_upload_pipeline(db_session: AsyncSession) -> None:
     assert "static/uploads" in food_image.image_url
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_vision_ocr_pipeline_caching() -> None:
     """Verifies that VisionOCRPipeline reads from and writes to Redis cache correctly."""
     redis_client = get_redis_client()
@@ -69,7 +69,7 @@ async def test_vision_ocr_pipeline_caching() -> None:
     assert "Green Salad" in str(cached_val)
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_background_celery_task_processing(db_session: AsyncSession) -> None:
     """Verifies async background task queries and updates database records."""
     if db_session is None:

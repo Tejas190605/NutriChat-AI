@@ -10,7 +10,7 @@ from src.models.nutrition_profile import NutritionProfile
 from src.services.auth_service import AuthService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_nutrition_api_endpoints(
     client: AsyncClient, db_session: AsyncSession
 ) -> None:

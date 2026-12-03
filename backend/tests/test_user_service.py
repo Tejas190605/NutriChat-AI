@@ -8,7 +8,7 @@ from src.schemas.profile import UserProfileUpdateRequest
 from src.services.user_service import UserService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_user_profile_management(db_session: AsyncSession) -> None:
     """Verifies profile creation, retrieve, and updates."""
     if db_session is None:
@@ -42,7 +42,7 @@ async def test_user_profile_management(db_session: AsyncSession) -> None:
     assert float(history[0].weight) == 75.0
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_goal_calculation_formula(db_session: AsyncSession) -> None:
     """Verifies MSJ formula calculations for active goals."""
     if db_session is None:

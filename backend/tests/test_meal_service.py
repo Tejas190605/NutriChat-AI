@@ -8,7 +8,7 @@ from src.schemas.meal import MealItemCreate
 from src.services.meal_service import MealService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_meal_logs_and_nutrient_aggregation(db_session: AsyncSession) -> None:
     """Verifies that meal logging, editing, and daily totals calculations function correctly."""
     if db_session is None:

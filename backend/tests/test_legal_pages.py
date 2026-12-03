@@ -9,7 +9,7 @@ REAL_SUPPORT_EMAIL = settings.SUPPORT_EMAIL
 FAKE_SUPPORT_EMAIL = "support@nutrichat.ai"
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_privacy_policy_page(client: AsyncClient) -> None:
     """Verifies GET /privacy returns HTTP 200 HTML page with expected Privacy Policy content."""
     response = await client.get("/privacy")
@@ -25,7 +25,7 @@ async def test_privacy_policy_page(client: AsyncClient) -> None:
     assert "/data-deletion" in response.text
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_terms_of_service_page(client: AsyncClient) -> None:
     """Verifies GET /terms returns HTTP 200 HTML page with expected Terms of Service content."""
     response = await client.get("/terms")
@@ -41,7 +41,7 @@ async def test_terms_of_service_page(client: AsyncClient) -> None:
     assert "/data-deletion" in response.text
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_data_deletion_page(client: AsyncClient) -> None:
     """Verifies GET /data-deletion returns HTTP 200 HTML page with accurate deletion instructions."""
     response = await client.get("/data-deletion")

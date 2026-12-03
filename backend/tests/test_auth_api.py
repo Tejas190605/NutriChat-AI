@@ -5,7 +5,7 @@ from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_auth_api_routes(client: AsyncClient, db_session: AsyncSession) -> None:
     """Verifies that registration, login, token rotation, and logout endpoints function correctly."""
     if db_session is None:

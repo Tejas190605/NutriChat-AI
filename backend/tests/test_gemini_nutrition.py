@@ -3,7 +3,7 @@ import pytest
 from src.services.nutrition.gemini_nutrition import GeminiNutritionEngine
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_gemini_nutrition_engine_text_query() -> None:
     """Verifies that GeminiNutritionEngine processes text food queries correctly."""
     engine = GeminiNutritionEngine()
@@ -19,7 +19,7 @@ async def test_gemini_nutrition_engine_text_query() -> None:
     assert "reasoning" in result
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_gemini_nutrition_engine_vision_ocr_query() -> None:
     """Verifies that GeminiNutritionEngine estimates macros from vision and OCR data."""
     engine = GeminiNutritionEngine()

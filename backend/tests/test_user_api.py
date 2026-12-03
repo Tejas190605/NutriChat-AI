@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.services.auth_service import AuthService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_user_profile_and_goals_api(
     client: AsyncClient, db_session: AsyncSession
 ) -> None:

@@ -12,7 +12,7 @@ from src.services.ai_service import (
 )
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_conversations_prompts_and_recommendations_services(
     db_session: AsyncSession,
 ) -> None:

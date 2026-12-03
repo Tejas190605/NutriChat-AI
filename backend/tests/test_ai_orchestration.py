@@ -29,7 +29,7 @@ def test_safety_validator_input_scans() -> None:
         )
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_orchestrator_chat_pipeline(db_session: AsyncSession) -> None:
     """Verifies that AIOrchestrator completes user requests and logs token metrics."""
     if db_session is None:
@@ -57,7 +57,7 @@ async def test_orchestrator_chat_pipeline(db_session: AsyncSession) -> None:
     assert "Mock" in reply or len(reply) > 0
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_memory_context_window_compression(db_session: AsyncSession) -> None:
     """Verifies that ConversationMemory summarizes older chat messages when token limits are reached."""
     if db_session is None:
@@ -90,7 +90,7 @@ async def test_memory_context_window_compression(db_session: AsyncSession) -> No
     assert any("[SYSTEM SUMMARY CONTEXT]" in m["content"] for m in context)
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_meal_analyzer_aggregations(db_session: AsyncSession) -> None:
     """Verifies that MealAnalyzer correctly parses visual food objects and estimates macro splits."""
     if db_session is None:
@@ -121,7 +121,7 @@ async def test_meal_analyzer_aggregations(db_session: AsyncSession) -> None:
     assert result["total_protein"] >= 0.0
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_recommendations_goal_calculations(db_session: AsyncSession) -> None:
     """Verifies RecommendationEngine deficities comparisons and healthy swaps generation."""
     if db_session is None:
@@ -152,7 +152,7 @@ async def test_recommendations_goal_calculations(db_session: AsyncSession) -> No
     assert "coaching_advice" in rec
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_orchestration_api_endpoints(
     client: AsyncClient, db_session: AsyncSession
 ) -> None:

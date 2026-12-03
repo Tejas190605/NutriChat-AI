@@ -10,7 +10,7 @@ from src.models.nutrition_profile import NutritionProfile
 from src.services.nutrition_service import NutritionService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_nutrition_lookups_and_favorites(db_session: AsyncSession) -> None:
     """Verifies that food, barcode queries, and favorites settings operate correctly."""
     if db_session is None:

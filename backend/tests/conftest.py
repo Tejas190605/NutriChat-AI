@@ -56,7 +56,7 @@ async def _init_test_db() -> AsyncGenerator[None, None]:
             pass
 
 
-@pytest.fixture
+@pytest.fixture()
 async def db_session() -> AsyncGenerator[AsyncSession | None, None]:
     """Yields an isolated async session for database queries assertions."""
     global DATABASE_ONLINE
@@ -72,7 +72,7 @@ async def db_session() -> AsyncGenerator[AsyncSession | None, None]:
         yield None
 
 
-@pytest.fixture
+@pytest.fixture()
 async def client(db_session: AsyncSession | None) -> AsyncGenerator[AsyncClient, None]:
     """Async HTTP Client fixture wrapping FastAPI, with overridden DB dependencies."""
 

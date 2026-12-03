@@ -8,7 +8,7 @@ from src.config.settings import settings
 from src.services.auth_service import AuthService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_password_hashing() -> None:
     """Verifies that password hashing generates correct verification validations."""
     auth = AuthService(None)  # Session not required for pure hashing logic
@@ -20,7 +20,7 @@ async def test_password_hashing() -> None:
     assert auth.verify_password(hashed, "wrong_password") is False
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_register_and_authenticate(db_session: AsyncSession) -> None:
     """Verifies user registration and credentials authentication flow."""
     if db_session is None:
@@ -49,7 +49,7 @@ async def test_register_and_authenticate(db_session: AsyncSession) -> None:
     assert await auth.authenticate_user("untracked@nutrichat.ai", password) is None
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_token_issuance_and_rotation(db_session: AsyncSession) -> None:
     """Verifies JWT access and refresh token pair generation and rotation."""
     if db_session is None:

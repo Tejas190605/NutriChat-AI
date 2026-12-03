@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.services.auth_service import AuthService
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_vision_upload_api_endpoint(
     client: AsyncClient, db_session: AsyncSession
 ) -> None:
@@ -50,7 +50,7 @@ async def test_vision_upload_api_endpoint(
     assert data["image_status"] == "uploaded"
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_vision_upload_unauthorized(client: AsyncClient) -> None:
     """Verifies upload requests without auth tokens are rejected."""
     files = {"file": ("meal.jpg", b"dummy_content", "image/jpeg")}

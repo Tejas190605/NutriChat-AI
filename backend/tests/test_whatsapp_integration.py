@@ -12,7 +12,7 @@ from src.services.whatsapp.client import WhatsAppClient
 from src.services.whatsapp.state_machine import ConversationStateMachine
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_client_send_payloads() -> None:
     """Verifies that WhatsAppClient correctly compiles message templates."""
     client = WhatsAppClient()
@@ -28,7 +28,7 @@ async def test_whatsapp_client_send_payloads() -> None:
     assert res_btn is not None
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_webhook_challenge_verification(client: AsyncClient) -> None:
     """Verifies that GET /webhook parameters check subscription verify token validation challenges."""
     verify_token = settings.FACEBOOK_VERIFY_TOKEN
@@ -47,7 +47,7 @@ async def test_webhook_challenge_verification(client: AsyncClient) -> None:
     assert resp_bad.status_code == 403
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_webhook_signature_verification_rejections(client: AsyncClient) -> None:
     """Verifies that POST /webhook rejects requests with missing or invalid signatures."""
     payload = {"object": "whatsapp_business_account", "entry": []}
@@ -64,7 +64,7 @@ async def test_webhook_signature_verification_rejections(client: AsyncClient) ->
     assert resp_invalid.status_code == 401
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_webhook_signature_acceptance_and_deduplication(
     client: AsyncClient,
     db_session: AsyncSession,
@@ -127,7 +127,7 @@ async def test_webhook_signature_acceptance_and_deduplication(
     )  # Returns success without executing task again
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_onboarding_state_machine_steps(db_session: AsyncSession) -> None:
     """Tests the state machine transitions step-by-step for a new phone registration."""
     if db_session is None:
@@ -182,7 +182,7 @@ async def test_onboarding_state_machine_steps(db_session: AsyncSession) -> None:
     assert user.profile.first_name == "Tejas"
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_text_commands(db_session: AsyncSession) -> None:
     """Verifies that hello, today, and history text commands process successfully."""
     if db_session is None:
@@ -202,7 +202,7 @@ async def test_whatsapp_text_commands(db_session: AsyncSession) -> None:
     await process_incoming_whatsapp_message(db_session, phone, "history")
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_media_processing(db_session: AsyncSession) -> None:
     """Verifies image download, vision AI analysis, meal saving, and response flow."""
     if db_session is None:
@@ -220,7 +220,7 @@ async def test_whatsapp_media_processing(db_session: AsyncSession) -> None:
     )
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_client_token_cleaning_and_diagnostics(monkeypatch) -> None:
     """Verifies that WhatsAppClient strips quotes, whitespace, and 'Bearer ' prefix while logging safe diagnostics."""
     monkeypatch.setattr(
@@ -244,7 +244,7 @@ async def test_whatsapp_client_token_cleaning_and_diagnostics(monkeypatch) -> No
     assert diag["phone_number_id"] == "1194867223712296"
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_client_graph_api_401_error_handling(monkeypatch) -> None:
     """Verifies that WhatsAppClient logs detailed Meta Graph API error details on 401 Unauthorized."""
     import httpx

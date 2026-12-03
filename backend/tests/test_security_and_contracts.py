@@ -28,7 +28,7 @@ def test_gemini_provider_blocks_ssrf_local_urls() -> None:
         GeminiProvider.validate_image_url("file:///etc/passwd")
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_admin_routes_require_admin_and_mask_phone() -> None:
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
@@ -51,7 +51,7 @@ async def test_whatsapp_admin_routes_require_admin_and_mask_phone() -> None:
             app.dependency_overrides.clear()
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_analyze_meal_blocks_cross_user_idor(monkeypatch: pytest.MonkeyPatch) -> None:
     owner_id = uuid4()
     attacker = SimpleNamespace(
@@ -81,7 +81,7 @@ async def test_analyze_meal_blocks_cross_user_idor(monkeypatch: pytest.MonkeyPat
         app.dependency_overrides.clear()
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_meals_get_handles_utc_without_nameerror(monkeypatch: pytest.MonkeyPatch) -> None:
     user = SimpleNamespace(
         id=uuid4(), email="user@example.com", is_active=True, is_superuser=False
@@ -106,7 +106,7 @@ async def test_meals_get_handles_utc_without_nameerror(monkeypatch: pytest.Monke
         app.dependency_overrides.clear()
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio()
 async def test_whatsapp_admin_returns_clean_status_with_admin_override() -> None:
     admin_user = SimpleNamespace(
         id=uuid4(), email="admin@example.com", is_active=True, is_superuser=True
