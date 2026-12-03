@@ -14,7 +14,7 @@ export default function Home() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold mb-6">
-          <Sparkles className="h-3.5 w-3.5" /> Autonomous AI Coaching & Nutrition Engine
+          <Sparkles className="h-3.5 w-3.5" /> Nutrition Tracking &amp; AI Coaching (Web Demo Mode)
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl text-white">
@@ -28,12 +28,12 @@ export default function Home() {
         <div className="mt-8 flex items-center gap-4">
           <Link href="/dashboard">
             <Button size="lg" className="px-8 shadow-glow">
-              Launch Admin Dashboard
+              Try Nutrition Tracker
             </Button>
           </Link>
           <Link href="/login">
             <Button variant="outline" size="lg">
-              Sign In
+              Sign In / Register
             </Button>
           </Link>
         </div>
@@ -44,9 +44,9 @@ export default function Home() {
             <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 w-fit mb-4">
               <MessageSquare className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-white">WhatsApp Integration</h3>
+            <h3 className="text-base font-bold text-white">WhatsApp Integration (Demo Info)</h3>
             <p className="mt-2 text-xs text-slate-400">
-              Conversational onboarding state machine and media processing via Meta Cloud API webhooks.
+              Webhook state machine implemented; live Meta Cloud API delivery remains disabled until Business verification.
             </p>
           </div>
 
