@@ -39,7 +39,7 @@ class Settings(BaseSettings):
                     pass
             origins = [item.strip() for item in v_trimmed.split(",") if item.strip()]
             return origins if origins else ["http://localhost:3000", "http://127.0.0.1:3000"]
-        return [str(v)] if isinstance(v, (str, bytes)) else ["http://localhost:3000", "http://127.0.0.1:3000"]
+        return [str(v)] if isinstance(v, str | bytes) else ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     # Database
     POSTGRES_USER: str = Field(default="postgres")

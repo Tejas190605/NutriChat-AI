@@ -27,7 +27,7 @@ DATABASE_ONLINE: bool | None = None
 
 
 @pytest.fixture(autouse=True)
-async def init_test_db() -> AsyncGenerator[None, None]:
+async def _init_test_db() -> AsyncGenerator[None, None]:
     """Initializes schema tables once if PostgreSQL is reachable; skips DB tests fast otherwise."""
     global DATABASE_ONLINE
     has_db = False
