@@ -39,6 +39,36 @@ export default function LoginPage() {
     }
   };
 
+  const handleSampleDemo = async () => {
+    setIsLoading(true);
+    try {
+      const suffix = Math.random().toString(36).slice(2, 8);
+      const email = `nutridemo_${suffix}@example.com`;
+      const pwd = `NutriDemo!${suffix}9`;
+      const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1").replace(/\/+$/, "");
+      await fetch(`${apiBase}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password: pwd, full_name: "Portfolio Demo User" }),
+      });
+      await login({ username: email, password: pwd });
+      addToast({
+        type: "success",
+        title: "Demo Nutrition Workspace Ready",
+        description: "Signed into an isolated demo session.",
+      });
+      router.push("/dashboard");
+    } catch (err: any) {
+      addToast({
+        type: "error",
+        title: "Demo Login Failed",
+        description: err?.message || "Could not start demo session.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <Card className="p-6 border border-slate-800">
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -62,6 +92,16 @@ export default function LoginPage() {
 
         <Button type="submit" isLoading={isLoading} className="w-full mt-2">
           Sign In
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          disabled={isLoading}
+          onClick={handleSampleDemo}
+        >
+          Explore Sample Nutrition Workspace (Demo)
         </Button>
       </form>
     </Card>
