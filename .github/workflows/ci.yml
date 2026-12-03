@@ -35,7 +35,7 @@ jobs:
 
       - name: Run Pytest Test Suite
         working-directory: ./backend
-        run: poetry run pytest
+        run: poetry run python -m pytest
 
   frontend-checks:
     name: Frontend Lint, Type-Check & Vitest
