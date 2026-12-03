@@ -25,7 +25,7 @@ export const authService = {
       token_type: response.data.token_type || "bearer",
       expires_in: Number(response.data.expires_in ?? 7200),
     };
-    const meResponse = await apiClient.get("/auth/me", {
+    const meResponse = await apiClient.get("/users/me", {
       headers: { Authorization: `Bearer ${tokens.access_token}` },
     });
     return { user: meResponse.data, tokens };
@@ -40,7 +40,7 @@ export const authService = {
   },
 
   async getMe(): Promise<User> {
-    const response = await apiClient.get("/auth/me");
+    const response = await apiClient.get("/users/me");
     return response.data;
   },
 

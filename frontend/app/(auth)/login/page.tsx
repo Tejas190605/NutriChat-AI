@@ -52,6 +52,18 @@ export default function LoginPage() {
         body: JSON.stringify({ email, password: pwd, full_name: "Portfolio Demo User" }),
       });
       await login({ username: email, password: pwd });
+      const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+      if (token) {
+        await fetch(`${apiBase}/meals/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({
+            name: "Sample Oatmeal Bowl",
+            meal_type: "breakfast",
+            items: [{ food_name: "Oatmeal & Berries", calories: 320, protein_g: 12, carbs_g: 52, fat_g: 6, quantity: 1, unit: "bowl" }],
+          }),
+        }).catch(() => {});
+      }
       addToast({
         type: "success",
         title: "Demo Nutrition Workspace Ready",
