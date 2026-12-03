@@ -31,18 +31,15 @@ class MealAnalyzer:
         self.ocr_repo = OCRResultRepository(db)
         self.pred_repo = VisionPredictionRepository(db)
 
-    async def analyze_meal_image(self, image_id: UUID) -> dict[str, Any]:
-        """Runs computer vision pipelines and aggregates macronutrients and calories calculations via Gemini AI.
-
-        Args:
-            image_id: String UUID identifier of the FoodImage.
-
-        Returns:
-            A dictionary containing aggregated food items, macros, and confidence scores.
-        """
+    async def analyze_meal_image(
+        self, image_id: UUID, user_id: UUID | None = None
+    ) -> dict[str, Any]:
+        """Runs computer vision pipelines and aggregates macronutrients and calories calculations via Gemini AI."""
         image = await self.image_repo.get(image_id)
         if not image or image.deleted_at:
             raise ValueError(f"Food image not found: {image_id}")
+        if user_id is not None and image.user_id != user_id:
+            raise PermissionError("Unauthorized access to food image")
 
         logger.info(
             "Analyzing meal image details via Gemini AI",

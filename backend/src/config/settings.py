@@ -39,7 +39,7 @@ class Settings(BaseSettings):
                     pass
             origins = [item.strip() for item in v_trimmed.split(",") if item.strip()]
             return origins if origins else ["http://localhost:3000", "http://127.0.0.1:3000"]
-        return v
+        return [str(v)] if isinstance(v, (str, bytes)) else ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     # Database
     POSTGRES_USER: str = Field(default="postgres")
@@ -71,6 +71,9 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = Field(default="dev_gemini_key")
     CLOUDINARY_URL: str = Field(default="cloudinary://dev_key:dev_secret@dev_cloud")
 
+    # Legal / Support Contact
+    SUPPORT_EMAIL: str = Field(default="support@nutrichat.example")
+
     @model_validator(mode="after")
     def assemble_db_url(self) -> "Settings":
         # Assemble fallback database URL if default is not custom
@@ -80,6 +83,20 @@ class Settings(BaseSettings):
             == "postgresql+asyncpg://postgres:postgres@localhost:5432/nutrichat"
         ):
             self.DATABASE_URL = f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+
+        if self.ENV.strip().lower() == "production":
+            if self.JWT_SECRET == "dev_jwt_secret_token" or len(self.JWT_SECRET) < 32:
+                raise ValueError(
+                    "Production ENV requires a non-default JWT_SECRET of at least 32 characters."
+                )
+            if self.FACEBOOK_APP_SECRET == "dev_facebook_app_secret":
+                raise ValueError(
+                    "Production ENV requires an explicit FACEBOOK_APP_SECRET."
+                )
+            if self.FACEBOOK_VERIFY_TOKEN == "dev_facebook_verify_token":
+                raise ValueError(
+                    "Production ENV requires an explicit FACEBOOK_VERIFY_TOKEN."
+                )
         return self
 
 

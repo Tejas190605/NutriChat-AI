@@ -6,10 +6,12 @@ Exposes /privacy, /terms, and /data-deletion HTML pages.
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 
+from src.config.settings import settings
+
 router = APIRouter()
 
 LAST_UPDATED = "August 7, 2026"
-SUPPORT_EMAIL = "tejasawant1962005@gmail.com"
+SUPPORT_EMAIL = settings.SUPPORT_EMAIL
 
 
 def _build_page_html(

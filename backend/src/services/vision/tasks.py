@@ -120,7 +120,7 @@ async def process_food_image(db: AsyncSession, image_id: UUID) -> dict[str, Any]
 
 
 # Backward compatibility wrapper for existing tests
-async def async_process_food_image(task_obj: Any, image_id: str) -> dict[str, Any]:
+async def async_process_food_image(_task_obj: Any, image_id: str) -> dict[str, Any]:
     """Compatibility wrapper for direct test invocations."""
     from src.db.session import AsyncSessionLocal
 

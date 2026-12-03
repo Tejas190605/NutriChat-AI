@@ -1,6 +1,7 @@
 from typing import Any
 from uuid import UUID
 
+import structlog
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,6 +15,7 @@ from src.services.ai.orchestrator import AIOrchestrator
 from src.services.ai.recommendation_engine import RecommendationEngine
 from src.services.ai_service import AIConversationService
 
+logger = structlog.get_logger()
 router = APIRouter()
 
 
@@ -60,9 +62,10 @@ async def process_chat(
             detail=str(e),
         ) from e
     except Exception as e:
+        logger.error("AI Orchestrator process failure", error=str(e))
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"AI Orchestrator process failure: {str(e)}",
+            detail="AI chat service failed to process request.",
         ) from e
 
 
@@ -73,30 +76,30 @@ async def process_chat(
 )
 async def analyze_meal(
     payload: MealAnalysisRequest,
-    _current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_session),
 ) -> Any:
-    """Retrieves image logs, runs vision coordinate pipelines, aggregates calories, and calculates macro budgets.
-
-    Args:
-        payload: MealAnalysisRequest containing the image UUID.
-        db: SQLAlchemy async session instance.
-
-    Returns:
-        A dictionary containing food detections and macro calculations.
-    """
+    """Retrieves user-owned image logs, runs vision coordinate pipelines, and aggregates macros."""
     analyzer = MealAnalyzer(db)
     try:
-        return await analyzer.analyze_meal_image(payload.image_id)
+        return await analyzer.analyze_meal_image(
+            payload.image_id, user_id=current_user.id
+        )
+    except PermissionError as e:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=str(e),
+        ) from e
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(e),
         ) from e
     except Exception as e:
+        logger.error("Meal analysis processing error", error=str(e))
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Meal analysis processing error: {str(e)}",
+            detail="Meal analysis processing failed due to an internal error.",
         ) from e
 
 
@@ -127,9 +130,10 @@ async def generate_recommendations(
             detail=str(e),
         ) from e
     except Exception as e:
+        logger.error("Recommendation engine execution failure", error=str(e))
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Recommendation engine execution failure: {str(e)}",
+            detail="Recommendation generation failed due to an internal error.",
         ) from e
 
 

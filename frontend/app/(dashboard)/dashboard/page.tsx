@@ -9,17 +9,22 @@ import { MacroBreakdownChart } from "@/components/charts/MacroBreakdownChart";
 import { DataTable, Column } from "@/components/data/DataTable";
 import { mealsService } from "@/services/meals.service";
 import { Meal } from "@/types/meal";
-import { Activity, Flame, Scale, HeartPulse, BrainCircuit, MessageSquare, Zap, Plus, RefreshCw } from "lucide-react";
+import { Activity, Flame, Scale, HeartPulse, BrainCircuit, MessageSquare, Zap, RefreshCw } from "lucide-react";
 
 export default function DashboardOverviewPage() {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(false);
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
 
   const fetchMeals = async () => {
     setLoading(true);
+    setApiNotice(null);
     try {
       const data = await mealsService.getMeals();
       setMeals(data);
+    } catch {
+      setMeals([]);
+      setApiNotice("Sign in with an active backend session to view live meal logs and nutrition totals.");
     } finally {
       setLoading(false);
     }
@@ -29,15 +34,18 @@ export default function DashboardOverviewPage() {
     fetchMeals();
   }, []);
 
-  const sampleCalorieData = [
-    { day: "Mon", calories: 2100 },
-    { day: "Tue", calories: 1950 },
-    { day: "Wed", calories: 2200 },
-    { day: "Thu", calories: 1850 },
-    { day: "Fri", calories: 2050 },
-    { day: "Sat", calories: 2300 },
-    { day: "Sun", calories: 1980 },
-  ];
+  const totalCalories = meals.reduce((sum, m) => sum + Number(m.calories || 0), 0);
+  const totalProtein = Math.round(meals.reduce((sum, m) => sum + Number(m.protein || 0), 0));
+  const totalCarbs = Math.round(meals.reduce((sum, m) => sum + Number(m.carbs || 0), 0));
+  const totalFat = Math.round(meals.reduce((sum, m) => sum + Number(m.fat || 0), 0));
+
+  const trendData =
+    meals.length > 0
+      ? meals.slice(0, 7).map((m) => ({
+          day: new Date(m.timestamp).toLocaleDateString(undefined, { weekday: "short" }),
+          calories: Number(m.calories || 0),
+        }))
+      : [{ day: "Today", calories: 0 }];
 
   const mealColumns: Column<Meal>[] = [
     { header: "Meal Name", accessorKey: "meal_name", className: "font-semibold text-white", sortable: true },
@@ -65,81 +73,76 @@ export default function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header & Quick Actions */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-2xl glass-card border border-slate-800">
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Zap className="h-6 w-6 text-emerald-400" /> Autonomous Health & Nutrition Overview
+            <Zap className="h-6 w-6 text-emerald-400" /> Nutrition &amp; Meal Overview
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Live compliance tracking, weight forecasting, AI coaching engine, and Meta WhatsApp integration telemetry.
+            Estimated meal calories, macronutrient totals, and prototype WhatsApp ingestion status. Nutritional outputs are estimates, not medical advice.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" size="sm" onClick={fetchMeals} isLoading={loading}>
             <RefreshCw className="h-4 w-4 mr-1.5" /> Refresh
           </Button>
-          <Button size="sm">
-            <Plus className="h-4 w-4 mr-1.5" /> Quick Log Meal
-          </Button>
         </div>
       </div>
 
-      {/* KPI Cards */}
+      {apiNotice && (
+        <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200">
+          {apiNotice}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
-          title="Daily Calories"
-          value="1,980 kcal"
-          subtitle="Goal: 2,200 kcal"
-          trend={{ value: "90% Goal", isPositive: true }}
+          title="Logged Calories"
+          value={`${totalCalories} kcal`}
+          subtitle={`${meals.length} logged meals`}
           icon={Flame}
           iconColor="text-amber-400"
         />
         <StatsCard
-          title="Current Weight"
-          value="74.2 kg"
-          subtitle="Target: 70.0 kg"
-          trend={{ value: "-0.4 kg this wk", isPositive: true }}
+          title="Protein Intake"
+          value={`${totalProtein} g`}
+          subtitle="From fetched meal logs"
           icon={Scale}
           iconColor="text-emerald-400"
         />
         <StatsCard
-          title="US Navy Body Fat"
-          value="18.5 %"
-          subtitle="Category: Fitness"
-          trend={{ value: "-0.2%", isPositive: true }}
+          title="Carbs Intake"
+          value={`${totalCarbs} g`}
+          subtitle="From fetched meal logs"
           icon={HeartPulse}
           iconColor="text-cyan-400"
         />
         <StatsCard
-          title="Adherence Score"
-          value="94.2 %"
-          subtitle="14 Days Active"
-          trend={{ value: "+2.1%", isPositive: true }}
+          title="Fat Intake"
+          value={`${totalFat} g`}
+          subtitle="From fetched meal logs"
           icon={Activity}
           iconColor="text-purple-400"
         />
       </div>
 
-      {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <CalorieTrendChart data={sampleCalorieData} className="lg:col-span-2" />
-        <MacroBreakdownChart protein={142} carbs={195} fat={58} />
+        <CalorieTrendChart data={trendData} className="lg:col-span-2" />
+        <MacroBreakdownChart protein={totalProtein} carbs={totalCarbs} fat={totalFat} />
       </div>
 
-      {/* AI & WhatsApp Intelligence Panels */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-5 rounded-2xl glass-card border border-slate-800 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <BrainCircuit className="h-5 w-5 text-emerald-400" /> AI Coach Recommendation
+              <BrainCircuit className="h-5 w-5 text-emerald-400" /> AI Nutrition Pipeline
             </h3>
-            <Badge variant="info">Plateau Risk: Low</Badge>
+            <Badge variant="info">Prototype Mode</Badge>
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            &quot;Your protein intake has averaged 142g over the past 3 days. To accelerate lean muscle retention during your 350 kcal deficit, consider swapping evening snacks with Greek yogurt or a whey shake.&quot;
+            Uses Google Gemini when configured with a server-side key, with deterministic mock/fallback behavior in local offline mode.
           </p>
-          <div className="pt-2 text-[11px] text-slate-500">Model: Gemini 3.6 Flash | Latency: 320ms</div>
+          <div className="pt-2 text-[11px] text-slate-500">Status depends on backend GEMINI_API_KEY configuration</div>
         </div>
 
         <div className="p-5 rounded-2xl glass-card border border-slate-800 space-y-3">
@@ -147,26 +150,21 @@ export default function DashboardOverviewPage() {
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-cyan-400" /> WhatsApp Cloud API Pipeline
             </h3>
-            <Badge variant="success">Webhook Active</Badge>
+            <Badge variant="warning">Sandbox / Webhook</Badge>
           </div>
           <div className="space-y-2 text-xs text-slate-300">
             <div className="flex justify-between py-1 border-b border-slate-800">
-              <span>Active Sessions:</span>
-              <strong className="text-white">12 Users</strong>
-            </div>
-            <div className="flex justify-between py-1 border-b border-slate-800">
-              <span>Messages Processed Today:</span>
-              <strong className="text-white">142 Inbound</strong>
+              <span>Webhook Verification:</span>
+              <span className="text-emerald-400 font-semibold">HMAC SHA-256 Enforced</span>
             </div>
             <div className="flex justify-between py-1">
-              <span>HMAC SHA-256 Verification:</span>
-              <span className="text-emerald-400 font-semibold">100% Passed</span>
+              <span>Live Delivery Status:</span>
+              <span className="text-amber-300">Requires Meta Business Phone Setup</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Recent Meals Table */}
       <DataTable
         title="Recent Meal Logs"
         columns={mealColumns}

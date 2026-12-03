@@ -96,7 +96,7 @@ class WhatsAppClient:
                     error_subcode=error_info.get("error_subcode"),
                     fbtrace_id=error_info.get("fbtrace_id"),
                     phone_number_id=self.phone_number_id,
-                    recipient=payload.get("to"),
+                    recipient_masked=f"***{str(payload.get('to', ''))[-4:]}",
                 )
                 resp.raise_for_status()
 

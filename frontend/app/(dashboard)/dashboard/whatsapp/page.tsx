@@ -2,35 +2,40 @@
 
 import React, { useEffect, useState } from "react";
 import { whatsappService } from "@/services/whatsapp.service";
-import { WhatsAppSession, WebhookActivity, WhatsAppMessageLog } from "@/types/whatsapp";
+import { WhatsAppSession, WebhookActivity } from "@/types/whatsapp";
 import { DataTable, Column } from "@/components/data/DataTable";
 import { StatsCard } from "@/components/ui/stats-card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs } from "@/components/ui/tabs";
-import { MessageSquare, ShieldCheck, Activity, Users, ArrowUpRight, ArrowDownLeft } from "lucide-react";
+import { MessageSquare, ShieldCheck, Activity, Users } from "lucide-react";
 
 export default function WhatsAppPage() {
   const [activeTab, setActiveTab] = useState("sessions");
   const [sessions, setSessions] = useState<WhatsAppSession[]>([]);
   const [activities, setActivities] = useState<WebhookActivity[]>([]);
-  const [logs, setLogs] = useState<WhatsAppMessageLog[]>([]);
+  const [statusNote, setStatusNote] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
-      const s = await whatsappService.getSessions();
-      const a = await whatsappService.getWebhookActivities();
-      const l = await whatsappService.getMessageLogs();
-      setSessions(s);
-      setActivities(a);
-      setLogs(l);
+      try {
+        const [s, a] = await Promise.all([
+          whatsappService.getSessions(),
+          whatsappService.getWebhookActivities(),
+        ]);
+        setSessions(s);
+        setActivities(a);
+      } catch {
+        setSessions([]);
+        setActivities([]);
+        setStatusNote("Admin authentication is required to inspect redacted WhatsApp webhook telemetry.");
+      }
     };
     load();
   }, []);
 
   const sessionColumns: Column<WhatsAppSession>[] = [
-    { header: "User Name", accessorKey: "user_name", className: "font-semibold text-white", sortable: true },
-    { header: "WhatsApp ID (wa_id)", accessorKey: "wa_id", className: "font-mono text-cyan-400" },
-    { header: "Phone Number", accessorKey: "phone_number" },
+    { header: "Session", accessorKey: "user_name", className: "font-semibold text-white", sortable: true },
+    { header: "Masked Phone", accessorKey: "phone_number", className: "font-mono text-cyan-400" },
     {
       header: "Onboarding State",
       cell: (item) => (
@@ -39,43 +44,21 @@ export default function WhatsAppPage() {
         </Badge>
       ),
     },
-    { header: "Messages Count", accessorKey: "message_count", className: "text-emerald-400 font-bold" },
-    { header: "Last Activity", cell: (item) => new Date(item.last_interaction).toLocaleString() },
+    { header: "Last Checked", cell: (item) => new Date(item.last_interaction).toLocaleString() },
   ];
 
   const activityColumns: Column<WebhookActivity>[] = [
-    { header: "Meta Message ID", accessorKey: "message_id", className: "font-mono text-xs text-slate-400" },
-    { header: "Sender WA ID", accessorKey: "sender_wa_id", className: "font-mono text-cyan-400" },
+    { header: "Event", accessorKey: "message_id", className: "font-mono text-xs text-slate-400" },
+    { header: "Source", accessorKey: "sender_wa_id", className: "font-mono text-cyan-400" },
     { header: "Event Field", accessorKey: "event_type" },
-    { header: "Received Time", cell: (item) => new Date(item.timestamp).toLocaleString() },
     {
       header: "Signature Check",
       cell: (item) => (
-        <Badge variant={item.status === "processed" ? "success" : "error"}>
-          {item.status === "processed" ? "HMAC SHA256 OK" : "FAILED"}
+        <Badge variant={item.status === "processed" ? "success" : "warning"}>
+          {item.status === "processed" ? "HMAC SHA-256 Verified" : "Pending"}
         </Badge>
       ),
     },
-  ];
-
-  const logColumns: Column<WhatsAppMessageLog>[] = [
-    {
-      header: "Direction",
-      cell: (item) => (
-        <span className="flex items-center gap-1 font-semibold">
-          {item.direction === "inbound" ? (
-            <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
-          ) : (
-            <ArrowUpRight className="h-4 w-4 text-cyan-400" />
-          )}
-          {item.direction.toUpperCase()}
-        </span>
-      ),
-    },
-    { header: "Sender WA ID", accessorKey: "wa_id", className: "font-mono text-cyan-400" },
-    { header: "Message Body", accessorKey: "body", className: "text-slate-200" },
-    { header: "Type", accessorKey: "message_type" },
-    { header: "Timestamp", cell: (item) => new Date(item.timestamp).toLocaleTimeString() },
   ];
 
   return (
@@ -86,36 +69,37 @@ export default function WhatsAppPage() {
             <MessageSquare className="h-6 w-6 text-emerald-400" /> Meta WhatsApp Cloud API Integration
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Real-time webhook events status, HMAC SHA-256 signature verification, and onboarding state machine sessions.
+            Webhook signature validation (HMAC SHA-256), Redis deduplication locks, and onboarding state machine telemetry. Outbound Meta Cloud delivery requires registered WhatsApp Business credentials.
           </p>
         </div>
-        <Badge variant="success">Webhook Active</Badge>
+        <Badge variant="warning">Prototype / Sandbox</Badge>
       </div>
 
+      {statusNote && (
+        <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200">
+          {statusNote}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatsCard title="Active Onboarding Sessions" value={`${sessions.length} Users`} icon={Users} iconColor="text-emerald-400" />
-        <StatsCard title="Webhook Requests Today" value="1,840" subtitle="0 Failures" icon={Activity} iconColor="text-cyan-400" />
-        <StatsCard title="HMAC Signature Verification" value="100 %" subtitle="SHA-256 Validated" icon={ShieldCheck} iconColor="text-purple-400" />
+        <StatsCard title="Active Onboarding Sessions" value={`${sessions.length}`} icon={Users} iconColor="text-emerald-400" />
+        <StatsCard title="Recent Webhook Events" value={`${activities.length}`} subtitle="Redacted telemetry log" icon={Activity} iconColor="text-cyan-400" />
+        <StatsCard title="Webhook Signature Policy" value="HMAC SHA-256" subtitle="Required on POST /webhook" icon={ShieldCheck} iconColor="text-purple-400" />
       </div>
 
       <Tabs
-        tabs={[
-          { id: "sessions", label: "Active State Sessions", icon: Users },
-          { id: "activities", label: "Webhook Diagnostics", icon: Activity },
-          { id: "logs", label: "Message Logs", icon: MessageSquare },
-        ]}
         activeTab={activeTab}
         onChange={setActiveTab}
+        tabs={[
+          { id: "sessions", label: `Onboarding Sessions (${sessions.length})` },
+          { id: "activities", label: `Webhook Events (${activities.length})` },
+        ]}
       />
 
-      {activeTab === "sessions" && (
-        <DataTable title="WhatsApp User Onboarding State Sessions" columns={sessionColumns} data={sessions} keyExtractor={(s) => s.id} />
-      )}
-      {activeTab === "activities" && (
-        <DataTable title="Meta Webhook Security & Execution Logs" columns={activityColumns} data={activities} keyExtractor={(a) => a.id} />
-      )}
-      {activeTab === "logs" && (
-        <DataTable title="Inbound & Outbound WhatsApp Messages" columns={logColumns} data={logs} keyExtractor={(l) => l.id} />
+      {activeTab === "sessions" ? (
+        <DataTable title="Redacted Onboarding Sessions" columns={sessionColumns} data={sessions} keyExtractor={(s) => s.id} />
+      ) : (
+        <DataTable title="Recent Redacted Webhook Events" columns={activityColumns} data={activities} keyExtractor={(a) => a.id} />
       )}
     </div>
   );

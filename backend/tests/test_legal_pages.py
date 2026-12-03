@@ -3,7 +3,9 @@
 import pytest
 from httpx import AsyncClient
 
-REAL_SUPPORT_EMAIL = "tejasawant1962005@gmail.com"
+from src.config.settings import settings
+
+REAL_SUPPORT_EMAIL = settings.SUPPORT_EMAIL
 FAKE_SUPPORT_EMAIL = "support@nutrichat.ai"
 
 

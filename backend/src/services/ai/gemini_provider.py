@@ -1,7 +1,10 @@
 import asyncio
+import ipaddress
 import json
+import socket
 from datetime import datetime
 from typing import Any
+from urllib.parse import urlparse
 
 import structlog
 
@@ -173,6 +176,48 @@ class GeminiProvider(LLMProvider):
 
         return str(await self._execute_with_resilience(_call_gemini))
 
+    @staticmethod
+    def validate_image_url(url: str) -> str:
+        """Validates external image URLs to block loopback, link-local, and private SSRF targets."""
+        parsed = urlparse(url.strip())
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            raise ValueError("Image URL must use http or https with a valid hostname.")
+
+        host = parsed.hostname.lower()
+        if host in ("localhost", "127.0.0.1", "::1", "0.0.0.0"):
+            raise ValueError("Blocked local image host.")
+
+        parsed_ip = None
+        try:
+            parsed_ip = ipaddress.ip_address(host)
+        except ValueError:
+            parsed_ip = None
+
+        if parsed_ip is not None:
+            if (
+                parsed_ip.is_private
+                or parsed_ip.is_loopback
+                or parsed_ip.is_link_local
+                or parsed_ip.is_reserved
+            ):
+                raise ValueError("Blocked non-public IP address.")
+            return url
+
+        try:
+            infos = socket.getaddrinfo(host, None)
+            for info in infos:
+                ip_obj = ipaddress.ip_address(info[4][0])
+                if (
+                    ip_obj.is_private
+                    or ip_obj.is_loopback
+                    or ip_obj.is_link_local
+                    or ip_obj.is_reserved
+                ):
+                    raise ValueError("Resolved host points to a private/internal IP.")
+        except socket.gaierror as exc:
+            raise ValueError("Unable to resolve image hostname.") from exc
+        return url
+
     async def analyze_image(
         self,
         image_url_or_bytes: str | bytes,
@@ -202,11 +247,12 @@ class GeminiProvider(LLMProvider):
             if isinstance(image_url_or_bytes, bytes):
                 image_part = {"mime_type": "image/jpeg", "data": image_url_or_bytes}
             else:
-                # Fetch url image bytes first
+                # Validate and fetch url image bytes safely
                 import httpx
 
-                async with httpx.AsyncClient() as client:
-                    resp = await client.get(image_url_or_bytes)
+                safe_url = self.validate_image_url(image_url_or_bytes)
+                async with httpx.AsyncClient(follow_redirects=False, timeout=10.0) as client:
+                    resp = await client.get(safe_url)
                     image_part = {"mime_type": "image/jpeg", "data": resp.content}
 
             contents = [image_part, prompt]

@@ -23,7 +23,7 @@ jobs:
 
       - name: Install Backend Dependencies
         working-directory: ./backend
-        run: poetry install --only main
+        run: poetry install
 
       - name: Run Ruff Linter
         working-directory: ./backend

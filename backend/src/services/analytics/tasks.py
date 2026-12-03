@@ -40,7 +40,7 @@ async def generate_daily_summaries(db: AsyncSession) -> None:
     await db.commit()
 
 
-async def calculate_user_achievements(db: AsyncSession, user_id: UUID) -> None:
+async def calculate_user_achievements(_db: AsyncSession, user_id: UUID) -> None:
     """Checks and unlocks achievement badges for a user synchronously."""
     logger.info("Executing user achievement calculation", user_id=str(user_id))
     # Achievement check logic execution

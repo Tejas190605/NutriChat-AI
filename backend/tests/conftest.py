@@ -1,5 +1,5 @@
 import asyncio
-from collections.abc import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -23,30 +23,26 @@ TestingSessionLocal = async_sessionmaker(
 )
 
 
-DATABASE_ONLINE = True
-
-
-@pytest.fixture(scope="session")
-def event_loop() -> Generator[asyncio.AbstractEventLoop, None, None]:
-    """Create an instance of the default event loop for the test session."""
-    loop = asyncio.get_event_loop_policy().new_event_loop()
-    yield loop
-    loop.close()
+DATABASE_ONLINE: bool | None = None
 
 
 @pytest.fixture(autouse=True)
 async def init_test_db() -> AsyncGenerator[None, None]:
-    """Initializes schema tables in test database database."""
+    """Initializes schema tables once if PostgreSQL is reachable; skips DB tests fast otherwise."""
     global DATABASE_ONLINE
     has_db = False
+    if DATABASE_ONLINE is False:
+        yield
+        return
+
     try:
-        async with test_engine.begin() as conn:
-            # Create all tables matching Base declarations
-            await conn.run_sync(Base.metadata.create_all)
+        async with asyncio.timeout(2.0):
+            async with test_engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
         has_db = True
         DATABASE_ONLINE = True
     except Exception:
-        print("\n[Warning] Test Database is offline. Skipping schema initializations.")
+        print("\n[Warning] Test Database is offline. Skipping DB-dependent integration tests.")
         DATABASE_ONLINE = False
 
     yield

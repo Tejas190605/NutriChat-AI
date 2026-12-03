@@ -2,33 +2,40 @@ import { apiClient } from "@/lib/api/axios";
 import { User, AuthTokens } from "@/types/auth";
 
 export interface LoginPayload {
-  username: string; // or email
+  username: string; // email address
   password: string;
 }
 
 export interface RegisterPayload {
   email: string;
   password: string;
-  full_name: string;
+  full_name?: string;
   phone_number?: string;
 }
 
 export const authService = {
   async login(payload: LoginPayload): Promise<{ user: User; tokens: AuthTokens }> {
-    const formData = new URLSearchParams();
-    formData.append("username", payload.username);
-    formData.append("password", payload.password);
-
-    const response = await apiClient.post("/auth/login", formData, {
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
+    const response = await apiClient.post("/auth/login", {
+      email: payload.username,
+      password: payload.password,
     });
-    return response.data;
+    const tokens: AuthTokens = {
+      access_token: response.data.access_token,
+      refresh_token: response.data.refresh_token,
+      token_type: response.data.token_type || "bearer",
+      expires_in: Number(response.data.expires_in ?? 7200),
+    };
+    const meResponse = await apiClient.get("/auth/me", {
+      headers: { Authorization: `Bearer ${tokens.access_token}` },
+    });
+    return { user: meResponse.data, tokens };
   },
 
   async register(payload: RegisterPayload): Promise<User> {
-    const response = await apiClient.post("/auth/register", payload);
+    const response = await apiClient.post("/auth/register", {
+      email: payload.email,
+      password: payload.password,
+    });
     return response.data;
   },
 

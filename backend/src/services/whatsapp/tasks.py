@@ -1,18 +1,3 @@
-from uuid import UUID
-
-import structlog
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from src.services.ai.meal_analyzer import MealAnalyzer
-from src.services.ai.orchestrator import AIOrchestrator
-from src.services.ai_service import AIConversationService
-from src.services.vision.pipeline import ImageUploadPipeline
-from src.services.whatsapp.client import WhatsAppClient
-from src.services.whatsapp.state_machine import ConversationStateMachine
-
-logger = structlog.get_logger()
-
-
 from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
@@ -32,6 +17,13 @@ from src.services.whatsapp.client import WhatsAppClient
 from src.services.whatsapp.state_machine import ConversationStateMachine
 
 logger = structlog.get_logger()
+
+
+def _mask_phone(phone: str | None) -> str:
+    if not phone:
+        return "***"
+    digits = "".join(ch for ch in phone if ch.isdigit())
+    return f"***{digits[-4:]}" if len(digits) > 4 else "****"
 
 
 async def get_or_create_whatsapp_user(db: AsyncSession, phone: str) -> User:
@@ -76,7 +68,7 @@ async def download_and_process_whatsapp_media(
     db: AsyncSession, media_id: str, phone: str, user_id: UUID | None = None
 ) -> None:
     """Downloads WhatsApp media, scans, uploads, executes AI meal analysis, persists meal to DB, and sends WhatsApp response."""
-    logger.info("Executing WhatsApp media processing pipeline", media_id=media_id, phone=phone)
+    logger.info("Executing WhatsApp media processing pipeline", media_id=media_id, phone_masked=_mask_phone(phone))
     client = WhatsAppClient()
     try:
         # 0. Ensure user entity is resolved
@@ -271,24 +263,24 @@ async def process_incoming_whatsapp_message(
         return
 
     # 3. Returning User Flow: Routing queries to AI orchestrator
-    user = await state_machine.lookup_user()
-    if not user:
-        user = await get_or_create_whatsapp_user(db, phone)
+    resolved_user = await state_machine.lookup_user()
+    if resolved_user is None:
+        resolved_user = await get_or_create_whatsapp_user(db, phone)
 
     conv_service = AIConversationService(db)
-    conversations = await conv_service.get_user_conversations(user.id)
+    conversations = await conv_service.get_user_conversations(resolved_user.id)
 
     if conversations:
         conv = conversations[0]
     else:
         conv = await conv_service.start_conversation(
-            user_id=user.id, title="WhatsApp Session Chat"
+            user_id=resolved_user.id, title="WhatsApp Session Chat"
         )
         await db.commit()
 
     orchestrator = AIOrchestrator(db)
     reply = await orchestrator.process_chat_message(
-        user_id=user.id,
+        user_id=resolved_user.id,
         conversation_id=conv.id,
         user_message=message_text,
     )

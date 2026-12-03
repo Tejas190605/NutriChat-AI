@@ -59,6 +59,9 @@ def test_production_settings_initialization(monkeypatch) -> None:
     monkeypatch.setenv("POSTGRES_HOST", "prod-db-host")
     monkeypatch.setenv("POSTGRES_PORT", "5432")
     monkeypatch.setenv("POSTGRES_DB", "nutrichat_prod")
+    monkeypatch.setenv("JWT_SECRET", "prod_jwt_secret_minimum_32_characters_long_key")
+    monkeypatch.setenv("FACEBOOK_APP_SECRET", "prod_fb_app_secret_example")
+    monkeypatch.setenv("FACEBOOK_VERIFY_TOKEN", "prod_fb_verify_token_example")
 
     prod_settings = Settings()
 

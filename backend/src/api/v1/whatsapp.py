@@ -1,20 +1,47 @@
 import hashlib
 import hmac
 import json
-from typing import Any
+from collections.abc import Awaitable
+from typing import Any, cast
 
 import structlog
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.api.v1.deps import require_admin
 from src.config.settings import settings
 from src.db.session import get_async_session
+from src.models.user import User
 from src.services.redis_client import get_redis_client
 from src.services.whatsapp.router import WhatsAppRouter
 
 logger = structlog.get_logger()
 redis_client = get_redis_client()
 router = APIRouter()
+
+
+def _mask_phone(phone: str | None) -> str:
+    if not phone:
+        return "***"
+    digits = "".join(ch for ch in str(phone) if ch.isdigit())
+    if len(digits) <= 4:
+        return "****"
+    return f"***{digits[-4:]}"
+
+
+def _redact_webhook_payload(raw_json: str) -> str:
+    try:
+        parsed = json.loads(raw_json)
+        if isinstance(parsed, dict):
+            return json.dumps(
+                {
+                    "object": parsed.get("object"),
+                    "entries": len(parsed.get("entry", [])),
+                }
+            )
+    except Exception:
+        pass
+    return "[redacted]"
 
 
 @router.get(
@@ -44,9 +71,7 @@ async def verify_webhook(
         )
         return Response(content=challenge, media_type="text/plain")
 
-    logger.warning(
-        "WhatsApp GET webhook verification challenge mismatch errors", token=token
-    )
+    logger.warning("WhatsApp GET webhook verification challenge mismatch")
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,
         detail="Verification token mismatch",
@@ -92,11 +117,7 @@ async def receive_webhook(
     actual_signature = mac.hexdigest()
 
     if not hmac.compare_digest(expected_signature, actual_signature):
-        logger.error(
-            "WhatsApp webhook incoming POST signature verification mismatch",
-            expected=expected_signature,
-            actual=actual_signature,
-        )
+        logger.error("WhatsApp webhook incoming POST signature verification mismatch")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Signature verification mismatch",
@@ -112,9 +133,13 @@ async def receive_webhook(
             detail="Malformed JSON body",
         ) from e
 
-    # Log incoming payload event for admin metrics
-    await redis_client.lpush("whatsapp_webhook_logs", raw_body.decode("utf-8"))
-    await redis_client.ltrim("whatsapp_webhook_logs", 0, 99)  # Keep latest 100 entries
+    # Log redacted payload metadata safely when Redis is available
+    try:
+        redacted_entry = _redact_webhook_payload(raw_body.decode("utf-8", errors="ignore"))
+        await cast(Awaitable[Any], redis_client.lpush("whatsapp_webhook_logs", redacted_entry))
+        await cast(Awaitable[Any], redis_client.ltrim("whatsapp_webhook_logs", 0, 99))
+    except Exception as redis_err:
+        logger.warning("Redis unavailable while recording webhook telemetry", error=str(redis_err))
 
     whatsapp_router = WhatsAppRouter(db)
     try:
@@ -130,19 +155,25 @@ async def receive_webhook(
     status_code=status.HTTP_200_OK,
     summary="Fetch diagnostic log status of the Meta webhook channels",
 )
-async def webhook_health() -> dict[str, Any]:
-    """Inspects recent webhook payload inputs.
-
-    Returns:
-        A dictionary with active metrics.
-    """
-    logs_raw = await redis_client.lrange("whatsapp_webhook_logs", 0, 9)
-    logs = [log for log in logs_raw if log]
-    return {
-        "status": "healthy",
-        "recent_payloads_received": len(logs),
-        "payloads": logs,
-    }
+async def webhook_health(
+    _admin: User = Depends(require_admin),
+) -> dict[str, Any]:
+    """Inspects recent redacted webhook metadata entries (Admin only)."""
+    try:
+        logs_raw = await cast(Awaitable[list[Any]], redis_client.lrange("whatsapp_webhook_logs", 0, 9))
+        logs = [_redact_webhook_payload(str(log)) for log in logs_raw if log]
+        return {
+            "status": "healthy",
+            "recent_payloads_received": len(logs),
+            "payloads": logs,
+        }
+    except Exception as redis_err:
+        return {
+            "status": "degraded",
+            "recent_payloads_received": 0,
+            "payloads": [],
+            "detail": f"Redis telemetry unavailable: {type(redis_err).__name__}",
+        }
 
 
 @router.get(
@@ -150,31 +181,42 @@ async def webhook_health() -> dict[str, Any]:
     status_code=status.HTTP_200_OK,
     summary="List active onboarding sessions stored in Redis",
 )
-async def active_sessions() -> dict[str, Any]:
-    """Scans Redis for active onboarding sessions keys.
+async def active_sessions(
+    _admin: User = Depends(require_admin),
+) -> dict[str, Any]:
+    """Scans Redis for active onboarding session metadata with phone masking (Admin only)."""
+    sessions_list: list[dict[str, Any]] = []
+    try:
+        keys: list[Any] = []
+        cursor: int = 0
+        while True:
+            cursor, match_keys = await cast(
+                Awaitable[tuple[int, list[Any]]],
+                redis_client.scan(cursor=cursor, match="whatsapp_session:*"),
+            )
+            keys.extend(match_keys)
+            if cursor == 0:
+                break
 
-    Returns:
-        A dictionary listing active keys.
-    """
-    # Scan active whatsapp_session prefix keys
-    keys = []
-    cursor = 0
-    while True:
-        cursor, match_keys = await redis_client.scan(
-            cursor=cursor, match="whatsapp_session:*"
-        )
-        keys.extend(match_keys)
-        if cursor == 0:
-            break
-
-    sessions_list = []
-    for key in keys:
-        val = await redis_client.get(key)
-        if val:
-            try:
-                sessions_list.append(json.loads(val))
-            except Exception:
-                sessions_list.append(val)
+        for key in keys:
+            val = await cast(Awaitable[Any], redis_client.get(key))
+            if val:
+                try:
+                    parsed = json.loads(val)
+                    sessions_list.append(
+                        {
+                            "state": parsed.get("state", "UNKNOWN"),
+                            "phone_masked": _mask_phone(parsed.get("phone")),
+                        }
+                    )
+                except Exception:
+                    sessions_list.append({"state": "OPAQUE", "phone_masked": "***"})
+    except Exception as redis_err:
+        return {
+            "active_sessions_count": 0,
+            "sessions": [],
+            "detail": f"Redis telemetry unavailable: {type(redis_err).__name__}",
+        }
 
     return {
         "active_sessions_count": len(sessions_list),
