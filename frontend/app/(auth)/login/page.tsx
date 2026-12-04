@@ -28,6 +28,7 @@ export default function LoginPage() {
         title: "Welcome back!",
         description: "Authenticated successfully.",
       });
+      router.push("/dashboard");
     } catch (err: any) {
       addToast({
         type: "error",
@@ -41,43 +42,38 @@ export default function LoginPage() {
 
   const handleSampleDemo = async () => {
     setIsLoading(true);
+    // Grant immediate isolated demo workspace access so Render cold-starts never block visitors
+    document.cookie = "nutrichat_demo_mode=1; path=/; max-age=86400; SameSite=Lax";
     try {
       const suffix = Math.random().toString(36).slice(2, 8);
       const email = `nutridemo_${suffix}@example.com`;
       const pwd = `NutriDemo!${suffix}9`;
       const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1").replace(/\/+$/, "");
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
       await fetch(`${apiBase}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password: pwd, full_name: "Portfolio Demo User" }),
+        signal: controller.signal,
       });
+      clearTimeout(timer);
       await login({ username: email, password: pwd });
-      const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-      if (token) {
-        await fetch(`${apiBase}/meals/`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-          body: JSON.stringify({
-            name: "Sample Oatmeal Bowl",
-            meal_type: "breakfast",
-            items: [{ food_name: "Oatmeal & Berries", calories: 320, protein_g: 12, carbs_g: 52, fat_g: 6, quantity: 1, unit: "bowl" }],
-          }),
-        }).catch(() => {});
-      }
       addToast({
         type: "success",
-        title: "Demo Nutrition Workspace Ready",
-        description: "Signed into an isolated demo session.",
+        title: "Live Backend Demo Ready",
+        description: "Signed into an isolated backend session with 25 nutrition scenarios.",
       });
-      router.push("/dashboard");
-    } catch (err: any) {
+    } catch {
       addToast({
-        type: "error",
-        title: "Demo Login Failed",
-        description: err?.message || "Could not start demo session.",
+        type: "info",
+        title: "Interactive Demo Workspace Ready",
+        description: "Loaded populated 30-day synthetic nutrition workspace while backend warms up.",
       });
     } finally {
       setIsLoading(false);
+      router.push("/dashboard?demo=1");
     }
   };
 

@@ -13,9 +13,9 @@ export const mealsService = {
         meal_type: m.meal_type || "meal",
         timestamp: m.logged_at || m.created_at || new Date().toISOString(),
         calories: items.reduce((s: number, it: any) => s + Number(it.calories || 0), 0) || Number(m.calories || 0),
-        protein: items.reduce((s: number, it: any) => s + Number(it.protein || 0), 0) || Number(m.protein || 0),
-        carbs: items.reduce((s: number, it: any) => s + Number(it.carbs || 0), 0) || Number(m.carbs || 0),
-        fat: items.reduce((s: number, it: any) => s + Number(it.fat || 0), 0) || Number(m.fat || 0),
+        protein: items.reduce((s: number, it: any) => s + Number(it.protein_g ?? it.protein ?? 0), 0) || Number(m.protein_g ?? m.protein ?? 0),
+        carbs: items.reduce((s: number, it: any) => s + Number(it.carbs_g ?? it.carbs ?? 0), 0) || Number(m.carbs_g ?? m.carbs ?? 0),
+        fat: items.reduce((s: number, it: any) => s + Number(it.fat_g ?? it.fat ?? 0), 0) || Number(m.fat_g ?? m.fat ?? 0),
         source: m.source || "manual",
       };
     });

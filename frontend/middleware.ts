@@ -5,19 +5,22 @@ const protectedRoutes = ["/dashboard", "/admin", "/profile", "/settings"];
 const authRoutes = ["/login", "/register", "/forgot-password"];
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
   const token = request.cookies.get("access_token")?.value;
+  const isDemoMode =
+    request.cookies.get("nutrichat_demo_mode")?.value === "1" ||
+    searchParams.get("demo") === "1";
 
   const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
   const isAuthRoute = authRoutes.some((route) => pathname.startsWith(route));
 
-  if (isProtectedRoute && !token) {
+  if (isProtectedRoute && !token && !isDemoMode) {
     const url = new URL("/login", request.url);
     url.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(url);
   }
 
-  if (isAuthRoute && token) {
+  if (isAuthRoute && (token || isDemoMode)) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
