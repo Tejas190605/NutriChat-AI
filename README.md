@@ -6,7 +6,7 @@ Full-stack nutrition logging, meal macro tracking, and prototype Meta WhatsApp C
 ## Live Demo & Screenshots
 
 - **Live Application:** [https://nutrichat-ai.vercel.app](https://nutrichat-ai.vercel.app)
-- **Demo Access:** Self-registration web demo with meal logging & nutrition dashboard (no live Meta WhatsApp delivery)
+- **Demo Access:** 1-click guest live demo (`Explore Live Demo (No Sign-Up)` -> `/dashboard?demo=1`) with **25 nutrition use cases**, **105 reference foods**, **120-meal 30-day history**, portion scaler, and day/meal comparison (no live Meta WhatsApp delivery)
 
 ![NutriChat AI Desktop Overview](docs/screenshots/01-overview.png)
 
