@@ -35,6 +35,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
       localStorage.removeItem("access_token");
       localStorage.removeItem("refresh_token");
+      document.cookie = "access_token=; path=/; max-age=0; SameSite=Lax";
     } finally {
       setIsLoading(false);
     }
@@ -52,6 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(data.user);
       localStorage.setItem("access_token", data.tokens.access_token);
       localStorage.setItem("refresh_token", data.tokens.refresh_token);
+      document.cookie = `access_token=${encodeURIComponent(data.tokens.access_token)}; path=/; max-age=86400; SameSite=Lax`;
     } finally {
       setIsLoading(false);
     }
@@ -64,6 +66,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setUser(null);
       setTokens(null);
+      localStorage.removeItem("access_token");
+      localStorage.removeItem("refresh_token");
+      document.cookie = "access_token=; path=/; max-age=0; SameSite=Lax";
       setIsLoading(false);
     }
   };
