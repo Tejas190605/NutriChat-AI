@@ -10,6 +10,8 @@ Full-stack nutrition logging, meal macro tracking, and prototype Meta WhatsApp C
 
 ![NutriChat AI Desktop Overview](docs/screenshots/01-overview.png)
 
+![NutriChat AI Scenario Explorer & Meal Comparison](docs/screenshots/03-scenario-comparison.png)
+
 <details>
 <summary>Mobile Responsive View</summary>
 
