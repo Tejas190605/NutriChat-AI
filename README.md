@@ -1,91 +1,78 @@
 # NutriChat AI
 
-**Know what's on your plate.** Snap a meal, review detected dishes, adjust portion weights and cooking oil assumptions, and track nutrition trends — built with **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS**, **FastAPI**, **PostgreSQL**, and **Redis**.
+**Know what's on your plate.** Snap a meal, inspect spatially annotated dishes, scale chapati/oil portions live, and explore honest nutrition intelligence — re-engineered for V3 as an **Editorial Food Atelier × Botanical Intelligence** experience built with **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS**, **FastAPI**, **PostgreSQL**, and **Redis**.
 
 - **Live Application:** https://nutrichat-ai.vercel.app
 - **Interactive Guest Demo (No Sign-Up):** https://nutrichat-ai.vercel.app/dashboard?demo=1
-- **Public UI/UX Case Study:** https://nutrichat-ai.vercel.app/case-study
-- **Product Walkthrough:** [Walkthrough & Screenshot Sequence](docs/media/README.md)
+- **Public UI/UX Case Study (V3 Creative Process):** https://nutrichat-ai.vercel.app/case-study
+- **Live Production Walkthrough Video (58.8 s):** [Walkthrough & Visual Evidence](docs/media/README.md)
 
 ---
 
-## Redesigned V2 Showcase
+## V3 Showcase (Live Production Captures)
 
-![NutriChat AI V2 Editorial Landing Page](docs/screenshots/after/01-landing-desktop.png)
+![NutriChat AI V3 Editorial Landing Page](docs/screenshots/after/live-prod-landing.png)
 
-![NutriChat AI V2 Today Dashboard](docs/screenshots/after/02-dashboard-desktop.png)
+![NutriChat AI V3 Botanical Obsidian Dashboard](docs/screenshots/after/live-prod-dashboard.png)
 
-![NutriChat AI V2 Interactive Meal Scanner](docs/screenshots/after/03-scan-desktop.png)
+![NutriChat AI V3 Optical Meal Scanner](docs/screenshots/after/live-prod-scan.png)
 
 <details>
-<summary>Analytics Studio & Mobile Responsive Views</summary>
+<summary>Food Explorer (30/30 Audited Media), Mobile Experience & Gate-1 Concepts</summary>
 
-![NutriChat AI V2 Analytics Studio](docs/screenshots/after/05-analytics-desktop.png)
+![NutriChat AI V3 Food Explorer](docs/screenshots/after/live-prod-foods.png)
 
-![NutriChat AI V2 Mobile Dashboard (390x844)](docs/screenshots/after/11-dashboard-mobile.png)
+![NutriChat AI V3 Mobile Dashboard (390x844)](docs/screenshots/after/live-prod-mobile-dashboard.png)
+
+![30/30 Audited Food Assets Contact Sheet 1](docs/media/food-contact-sheet-1.png)
+
+![30/30 Audited Food Assets Contact Sheet 2](docs/media/food-contact-sheet-2.png)
 
 </details>
 
-> **Portfolio & Clinical Boundary Notice:** NutriChat AI is an educational self-tracking and portfolio demonstration platform, not a clinical nutrition or diagnostic service. Nutritional outputs are estimates — not medical advice — and food photographs cannot reveal hidden cooking oils, exact gram weights, or trace allergens. Live outbound Meta WhatsApp delivery requires WhatsApp Business verification; the `/whatsapp` route provides an interactive workflow simulator.
+> **Portfolio & Clinical Boundary Notice:** NutriChat AI is an educational self-tracking and portfolio demonstration platform, not a clinical nutrition or diagnostic service. Nutritional outputs are estimates — not medical advice — and food photographs cannot reveal hidden cooking oils, exact gram weights, or trace allergens. `BASE-03` (`Egg Whites`) uses a clearly labeled illustrative image (`egg-whites.webp`), while the remaining 29 base foods use audited editorial photographs. Live outbound Meta WhatsApp delivery requires WhatsApp Business verification; `/whatsapp` runs an interactive workflow simulator.
 
 ---
 
-## Core Functionality
+## V3 Architecture & Design Highlights
 
-- **Flagship AI Meal Scanner (`/scan`)**: Pre-annotated Indian & international sample plates (Balanced Indian Home Thali, Crispy Masala Dosa & Sambar, Salmon Bowl, Grilled Chicken Salad) with bi-directional SVG hotspot overlays, drag-and-drop / mobile camera upload, editable dish weights, 0–3 tsp cooking oil slider, uncertainty disclosures, and explicit diary logging with Undo.
-- **Portion Lab & 25 Meal Scenarios (`/meal-lab`, `/meal-lab/[id]`)**: Assemble custom plates from searchable ingredients with gram & documented household unit scaling, compare common choices (`1 vs 2 chapatis`, cooking oil impact), and explore all 25 scenarios (`NC-01`–`NC-25`).
-- **Today Dashboard (`/dashboard?demo=1`)**: Calm daily calorie ring, distinct macro & fiber progress bars, hydration controls, meal-slot cards with real food photography, concise daily observation, 7-day intake snapshot, and a 60-second guided product tour.
-- **Food Diary & Meal Details (`/diary`, `/meals/[id]`)**: Day-by-day timeline and compact table views, inline edits, copy-to-date, CSV export, and real-time recalculation across shared state.
-- **Visual Food Explorer (`/foods`, `/foods/[id]`)**: Search and filter **30 unique base foods** and **105 portion-variant records** (`FD-001`–`FD-105`) with cuisine tags, favorites, and portion scaling.
-- **Nutrition Analytics Studio (`/analytics`)**: **12 interactive Recharts visualizations** across 7d / 14d / 30d windows, 30-day logging consistency heatmap, accessible data table toggle, and CSV export.
-- **Meal, Food & Day Comparison (`/compare`)**: Side-by-side comparison per serving, per 100g, or across diary days with neutral trade-off summaries.
-- **Weekly Meal Planner & Ask NutriChat (`/planner`, `/coach`)**: 7-day meal calendar with aggregated grocery checklist (separate from consumed meals) and diary-grounded Q&A (`Demo Insights` fallback when AI credentials are absent).
-- **WhatsApp Workflow Simulator (`/whatsapp`)**: 7-step interactive phone-thread simulator mirroring NutriChat's HMAC-SHA256 verified FastAPI webhook state machine.
-
----
-
-## Architecture & Security
-
-- **Frontend (`frontend/`)**: Next.js 15 App Router, React 19, TypeScript, Tailwind CSS (light-first Warm Ivory `#F8F6EF` & Forest Green `#183E32` + Midnight Forest `#101C18` dark theme), Framer Motion (`prefers-reduced-motion` aware), Recharts, TanStack Query, Axios with token refresh.
-- **Backend (`backend/`)**: FastAPI, async SQLAlchemy + Alembic migrations, PostgreSQL, Redis, JWT RBAC (`require_admin` on `/api/v1/whatsapp/admin/*`), Pillow upload preprocessing, SSRF IP validation (`GeminiProvider.validate_image_url`), IDOR image ownership checks, and HMAC-SHA256 Meta webhook verification.
-
-For deeper engineering and methodology docs, see:
-- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)
-- [docs/UX_CASE_STUDY.md](docs/UX_CASE_STUDY.md)
-- [docs/ASSET_CREDITS.md](docs/ASSET_CREDITS.md)
-- [docs/NUTRITION_METHODOLOGY.md](docs/NUTRITION_METHODOLOGY.md)
-- [docs/AI_ANALYSIS_PIPELINE.md](docs/AI_ANALYSIS_PIPELINE.md)
-- [docs/WHATSAPP_INTEGRATION.md](docs/WHATSAPP_INTEGRATION.md)
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- [docs/TEST_REPORT.md](docs/TEST_REPORT.md)
+- **Editorial Brand & Visual System**: Custom `NutriChat.` SVG wordmark & botanical glyph, Crisp Alabaster (`#FAF9F5`) paper ground paired with high-contrast Botanical Obsidian (`#0F211B`) stage canvases, Warm Stone (`#EFECE3`) inset surfaces, `Fraunces` editorial display typography, `Plus Jakarta Sans` UI sans, and `JetBrains Mono` tabular metrics.
+- **Botanical Icon-Rail App Shell**: `70px` dark Obsidian desktop dock (`⌘K` Command Palette + breadcrumb bar) and mobile bottom bar with elevated Terracotta camera Scan orb (`360×800` to `1920×1080` overflow-free).
+- **Flagship Optical AI Meal Scanner (`/scan`)**: 6 pre-annotated sample plates (`Home Thali`, `Masala Dosa`, `Salmon Bowl`, `Chicken Salad`, `Kanda Poha`, `Egg Breakfast`) with optical corner reticles, bi-directional dish callouts, drag-and-drop / mobile camera upload, portion & 0–3 tsp cooking oil sliders, uncertainty notes, and explicit diary logging with Undo.
+- **30/30 Audited Food Reference Explorer (`/foods`, `/foods/[id]`)**: Every mismatched V2 image (`Apple`, `Banana`, `Black Coffee`, `Avocado`, `Brown Rice`, `Egg Whites`, `Peanut Butter`, etc.) was audited and replaced with a verified unique WebP (`900×675`) alongside a sticky Category Rail, instant quick-search, and slide-out Scale & Log drawer spanning 105 portion variants (`FD-001`–`FD-105`).
+- **Today Botanical Orbit (`/dashboard?demo=1`)**: Interactive 3-ring Segmented Nutrition Orbit (`Calories`, `Protein`, `Carbs/Fat`), inline hydration controls, `Today's Plate Log`, 7-day SVG intake rhythm, and 60-second tour.
+- **Portion Lab & 25 Scenarios (`/meal-lab`, `/meal-lab/[id]`)**: Visual schematic SVG plate assembly with real-time macro breakdown + dedicated explorer for all 25 scenarios (`NC-01`–`NC-25`).
+- **Analytics Studio, Compare, Planner & Ask NutriChat (`/analytics`, `/compare`, `/planner`, `/coach`)**: 12 Recharts + heatmap visualizations with Obsidian metric ribbon and custom dark tooltips, side-by-side comparison, 7-day planner + grocery list, and diary-grounded Q&A (`Demo Insights` fallback when AI credentials are absent).
+- **WhatsApp Workflow Simulator (`/whatsapp`)**: 3 interactive phone conversation threads mirroring NutriChat's HMAC-SHA256 verified FastAPI webhook state machine.
 
 ---
 
-## Local Development
+## Documentation Index
+
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — Color tokens, typography, surfaces, and iconography
+- [docs/UX_CASE_STUDY.md](docs/UX_CASE_STUDY.md) — V2 critique, visual research, Concept A/B/C study, and V3 execution
+- [docs/V3_VISUAL_RESEARCH.md](docs/V3_VISUAL_RESEARCH.md) — Browser-inspected product & editorial design study
+- [docs/V3_CREATIVE_CONCEPTS.md](docs/V3_CREATIVE_CONCEPTS.md) — Gate 1 concept prototypes & visual rubric rationale
+- [docs/FOOD_IMAGE_AUDIT.md](docs/FOOD_IMAGE_AUDIT.md) — Complete V2 -> V3 30/30 food asset audit & provenance mapping
+- [docs/ASSET_CREDITS.md](docs/ASSET_CREDITS.md) — License and source attribution for all food photos, video, and illustrations
+- [docs/TEST_REPORT.md](docs/TEST_REPORT.md) — TypeScript, ESLint, Vitest, Playwright, MyPy, Pytest, and live Lighthouse results
+- [docs/NUTRITION_METHODOLOGY.md](docs/NUTRITION_METHODOLOGY.md) · [docs/AI_ANALYSIS_PIPELINE.md](docs/AI_ANALYSIS_PIPELINE.md) · [docs/WHATSAPP_INTEGRATION.md](docs/WHATSAPP_INTEGRATION.md) · [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
+---
+
+## Local Development & Verification
 
 ```powershell
 # Frontend
 cd frontend
 npm ci
-npm run dev
-
-# Backend (optional for live auth & persistence)
-cd backend
-.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-## Verification Commands
-
-```powershell
-# Frontend
-cd frontend
 npm run lint
 npm run type-check
 npm test
 npm run build
 npm run e2e
 
-# Backend
+# Backend (optional for live PostgreSQL / Redis auth & persistence)
 cd backend
 .\.venv\Scripts\python.exe -m mypy src/
 .\.venv\Scripts\python.exe -m pytest tests/ -q
@@ -94,4 +81,4 @@ cd backend
 ---
 
 ## AI-Assisted Development Disclosure
-NutriChat AI V2 was designed, implemented, audited, and verified by Tejas Sawant using AI-assisted software engineering workflows, pairing human product direction and security/UX reviews with automated TypeScript, Vitest, Pytest, Playwright, and Lighthouse verification.
+NutriChat AI V3 was directed, visually audited, implemented, and verified by Tejas Sawant using AI-assisted software engineering workflows, combining human creative direction, real competitor visual research, concept prototyping, security review, automated Playwright/Lighthouse checks, and iterative visual QA passes.
