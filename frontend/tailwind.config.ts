@@ -11,6 +11,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -45,20 +49,40 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        emerald: {
-          500: "#10b981",
-          600: "#059669",
+        ivory: "#F8F6EF",
+        forest: {
+          DEFAULT: "#183E32",
+          900: "#101C18",
+          800: "#162620",
+          700: "#1E322A",
         },
+        sage: {
+          DEFAULT: "#B6D7A8",
+          soft: "#EAF3E4",
+          muted: "#5F6E56",
+        },
+        tangerine: {
+          DEFAULT: "#D96B27",
+          soft: "#F49A55",
+        },
+        lavender: {
+          DEFAULT: "#8F82D1",
+          soft: "#B9AFE7",
+        },
+        lemon: "#F2E6A5",
+        charcoal: "#17221D",
       },
       borderRadius: {
+        xl: "1rem",
+        "2xl": "1.25rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        glass: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
-        subtle: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)",
-        glow: "0 0 20px rgba(16, 185, 129, 0.35)",
+        soft: "0 10px 30px -14px rgba(23, 34, 29, 0.10)",
+        elevated: "0 18px 45px -18px rgba(24, 62, 50, 0.16)",
+        subtle: "0 1px 3px 0 rgba(23, 34, 29, 0.06), 0 1px 2px 0 rgba(23, 34, 29, 0.04)",
       },
     },
   },

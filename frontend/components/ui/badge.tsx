@@ -7,11 +7,16 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export const Badge: React.FC<BadgeProps> = ({ variant = "neutral", className, children, ...props }) => {
   const variants = {
-    success: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-    warning: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    error: "bg-rose-500/10 text-rose-400 border-rose-500/20",
-    info: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-    neutral: "bg-slate-800 text-slate-300 border-slate-700",
+    success:
+      "bg-sage-soft text-forest border-sage dark:bg-[#203D31] dark:text-[#9FD08D] dark:border-[#345B4B]",
+    warning:
+      "bg-lemon/60 text-[#734A0E] border-[#E5CE70] dark:bg-[#3A2D19] dark:text-[#F2D27A] dark:border-[#5D4622]",
+    error:
+      "bg-destructive/10 text-destructive border-destructive/30",
+    info:
+      "bg-[#E3F1F4] text-[#1A5D6C] border-[#B7DDE5] dark:bg-[#19333A] dark:text-[#7BC4D4] dark:border-[#2C535E]",
+    neutral:
+      "bg-secondary text-secondary-foreground border-border",
   };
 
   return (

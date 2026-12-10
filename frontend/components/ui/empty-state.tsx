@@ -18,12 +18,12 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   icon: Icon = FolderOpen,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center p-8 text-center glass-card rounded-xl">
-      <div className="p-4 rounded-full bg-slate-800/80 text-slate-400 mb-4">
-        <Icon className="h-8 w-8" />
+    <div className="flex flex-col items-center justify-center p-8 text-center editorial-card">
+      <div className="p-4 rounded-full bg-secondary text-muted-foreground mb-4">
+        <Icon className="h-7 w-7" />
       </div>
-      <h3 className="text-base font-semibold text-white">{title}</h3>
-      {description && <p className="mt-1 text-xs text-slate-400 max-w-sm">{description}</p>}
+      <h3 className="font-display text-base font-semibold text-foreground">{title}</h3>
+      {description && <p className="mt-1.5 text-xs text-muted-foreground max-w-sm leading-relaxed">{description}</p>}
       {actionLabel && onAction && (
         <Button onClick={onAction} size="sm" className="mt-5">
           {actionLabel}

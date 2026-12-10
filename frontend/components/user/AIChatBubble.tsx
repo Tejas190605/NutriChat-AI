@@ -42,7 +42,7 @@ export const AIChatBubble: React.FC<AIChatBubbleProps> = ({
 
         <div className="flex items-center gap-2 text-[10px] text-slate-500 px-1">
           {timestamp && <span>{new Date(timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>}
-          {latencyMs && <span>• Gemini 3.6 Flash ({latencyMs}ms)</span>}
+          {latencyMs && <span>• AI Response ({latencyMs}ms)</span>}
         </div>
       </div>
     </div>

@@ -11,20 +11,25 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", isLoading, children, disabled, ...props }, ref) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:pointer-events-none disabled:opacity-50 rounded-lg active:scale-95 transition-transform duration-100";
+      "inline-flex items-center justify-center font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 rounded-xl active:scale-[0.98] cursor-pointer";
 
     const variants = {
-      primary: "bg-emerald-600 hover:bg-emerald-500 text-white shadow-glow",
-      secondary: "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700",
-      outline: "border border-slate-700 hover:bg-slate-800/60 text-slate-200",
-      ghost: "hover:bg-slate-800/40 text-slate-300 hover:text-white",
-      destructive: "bg-red-600 hover:bg-red-500 text-white shadow-md",
+      primary:
+        "bg-primary hover:opacity-92 text-primary-foreground shadow-soft",
+      secondary:
+        "bg-secondary hover:bg-secondary/80 text-secondary-foreground border border-border",
+      outline:
+        "border border-border bg-card/60 hover:bg-secondary text-foreground",
+      ghost:
+        "hover:bg-secondary/80 text-muted-foreground hover:text-foreground",
+      destructive:
+        "bg-destructive hover:opacity-90 text-destructive-foreground shadow-soft",
     };
 
     const sizes = {
-      sm: "h-8 px-3 text-xs",
-      md: "h-10 px-4 text-sm",
-      lg: "h-12 px-6 text-base",
+      sm: "h-9 px-3.5 text-xs min-h-[36px]",
+      md: "h-10 px-4.5 text-sm min-h-[40px]",
+      lg: "h-12 px-6 text-sm min-h-[48px]",
     };
 
     return (
@@ -35,7 +40,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {isLoading ? (
-          <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+          <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
         ) : null}
         {children}
       </button>

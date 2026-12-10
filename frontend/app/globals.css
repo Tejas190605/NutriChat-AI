@@ -4,65 +4,82 @@
 
 @layer base {
   :root {
-    --background: 220 14% 96%;
-    --foreground: 222 47% 11%;
+    /* Light-First Warm Editorial Theme */
+    --background: 46 43% 95%; /* Warm Ivory #F8F6EF */
+    --foreground: 153 19% 11%; /* Charcoal #17221D */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 43 100% 99%; /* Soft Linen #FFFDF8 */
+    --card-foreground: 153 19% 11%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 43 100% 99%;
+    --popover-foreground: 153 19% 11%;
 
-    --primary: 160 84% 39%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 161 44% 17%; /* Forest Green #183E32 */
+    --primary-foreground: 46 43% 97%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222 47% 11.2%;
+    --secondary: 46 28% 91%; /* Warm Oat #EFECE2 */
+    --secondary-foreground: 153 19% 14%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 46 25% 90%;
+    --muted-foreground: 98 12% 36%; /* Accessible Olive */
 
-    --accent: 190 90% 45%;
-    --accent-foreground: 222 47% 11.2%;
+    --accent: 102 38% 75%; /* Fresh Sage #B6D7A8 */
+    --accent-foreground: 161 44% 14%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 12 65% 42%;
+    --destructive-foreground: 46 43% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 160 84% 39%;
+    --border: 46 26% 84%;
+    --input: 46 26% 82%;
+    --ring: 161 44% 24%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
+
+    /* Semantic Nutrition Tokens */
+    --nutrient-calories: #D96B27;
+    --nutrient-protein: #1B6B50;
+    --nutrient-carbs: #B87D14;
+    --nutrient-fat: #6E5BB5;
+    --nutrient-fiber: #4F772D;
+    --nutrient-hydration: #1F7A8C;
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
+    /* Rich Forest Night Theme (not generic navy/black) */
+    --background: 160 27% 9%; /* Midnight Forest #101C18 */
+    --foreground: 45 35% 93%; /* Warm Cream #F4F1E8 */
 
-    --card: 224 71% 7%;
-    --card-foreground: 213 31% 91%;
+    --card: 158 27% 12%; /* Deep Pine #162620 */
+    --card-foreground: 45 35% 93%;
 
-    --popover: 224 71% 6%;
-    --popover-foreground: 213 31% 91%;
+    --popover: 158 27% 11%;
+    --popover-foreground: 45 35% 93%;
 
-    --primary: 160 84% 39%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 104 42% 69%; /* Fresh Sage #9FD08D */
+    --primary-foreground: 160 27% 9%;
 
-    --secondary: 222 47% 11%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 156 25% 16%;
+    --secondary-foreground: 45 35% 93%;
 
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
+    --muted: 156 24% 16%;
+    --muted-foreground: 129 12% 68%;
 
-    --accent: 190 90% 45%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 156 24% 20%;
+    --accent-foreground: 45 35% 93%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 12 65% 54%;
+    --destructive-foreground: 45 35% 98%;
 
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-    --ring: 160 84% 39%;
+    --border: 158 23% 21%;
+    --input: 158 23% 23%;
+    --ring: 104 42% 69%;
+
+    --nutrient-calories: #F49A55;
+    --nutrient-protein: #6ED0A6;
+    --nutrient-carbs: #F2D27A;
+    --nutrient-fat: #B9AFE7;
+    --nutrient-fiber: #A3C985;
+    --nutrient-hydration: #7BC4D4;
   }
 }
 
@@ -70,26 +87,69 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    @apply bg-background text-foreground antialiased transition-colors duration-200;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }
 
-.glass {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.glass-card {
-  background: rgba(17, 24, 39, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.editorial-card {
+  @apply bg-card text-card-foreground border border-border rounded-2xl shadow-soft;
 }
 
-.light .glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+.botanical-surface {
+  background: radial-gradient(
+      900px 500px at 88% 8%,
+      rgba(182, 215, 168, 0.22),
+      transparent 65%
+    ),
+    radial-gradient(
+      700px 420px at 10% 85%,
+      rgba(244, 154, 85, 0.12),
+      transparent 65%
+    );
+}
+
+.dark .botanical-surface {
+  background: radial-gradient(
+      900px 500px at 88% 8%,
+      rgba(159, 208, 141, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      700px 420px at 10% 85%,
+      rgba(244, 154, 85, 0.08),
+      transparent 65%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

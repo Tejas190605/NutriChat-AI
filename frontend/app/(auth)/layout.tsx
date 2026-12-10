@@ -1,19 +1,31 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
+import Link from "next/link";
+import { PublicHeader } from "@/components/layout/PublicHeader";
+import { PublicFooter } from "@/components/layout/PublicFooter";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-4">
-      <div className="w-full max-w-md">
-        <div className="flex flex-col items-center mb-8">
-          <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-white shadow-glow mb-3">
-            <Sparkles className="h-6 w-6" />
+    <div className="flex min-h-screen flex-col botanical-surface">
+      <PublicHeader />
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md space-y-5">
+          <div className="text-center space-y-1.5">
+            <h1 className="font-display text-3xl font-semibold text-foreground">
+              Welcome to NutriChat
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              Sign in for backend persistence, or jump directly into the populated demo workspace.
+            </p>
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-white">NutriChat AI</h1>
-          <p className="text-xs text-slate-400">Sign in to access your administrative dashboard</p>
+          {children}
+          <p className="text-center text-xs text-muted-foreground">
+            <Link href="/dashboard?demo=1" className="text-primary font-semibold hover:underline">
+              Continue without signing in →
+            </Link>
+          </p>
         </div>
-        {children}
-      </div>
+      </main>
+      <PublicFooter />
     </div>
   );
 }
