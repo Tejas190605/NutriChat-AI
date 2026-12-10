@@ -4,7 +4,7 @@ import { clsx } from "clsx";
 export const Skeleton: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => {
   return (
     <div
-      className={clsx("animate-pulse rounded-md bg-slate-800/80", className)}
+      className={clsx("animate-pulse rounded-xl bg-secondary", className)}
       {...props}
     />
   );

@@ -15,10 +15,10 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex h-screen w-full items-center justify-center p-6 bg-slate-950">
+    <div className="flex min-h-screen w-full items-center justify-center p-6 bg-background">
       <ErrorState
-        title="Application Error"
-        message={error.message || "An unexpected system error occurred."}
+        title="Something went wrong"
+        description={error.message || "An unexpected error occurred."}
         onRetry={() => reset()}
       />
     </div>

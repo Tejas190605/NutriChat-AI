@@ -6,15 +6,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   glass?: boolean;
 }
 
-export const Card: React.FC<CardProps> = ({ className, glass = true, children, ...props }) => {
+export const Card: React.FC<CardProps> = ({ className, glass = false, children, ...props }) => {
   return (
     <div
       className={twMerge(
         clsx(
-          "rounded-xl p-5 transition-all duration-200",
-          glass
-            ? "glass-card shadow-glass border border-slate-800/60"
-            : "bg-slate-900 border border-slate-800 text-slate-100 shadow-md",
+          "rounded-2xl p-5 transition-all duration-200 border border-border bg-card text-card-foreground shadow-soft",
+          glass && "bg-card/90 backdrop-blur-md",
           className
         )
       )}
@@ -32,13 +30,13 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cla
 );
 
 export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({ className, children, ...props }) => (
-  <h3 className={twMerge("text-lg font-semibold tracking-tight text-white", className)} {...props}>
+  <h3 className={twMerge("text-lg font-semibold tracking-tight text-foreground", className)} {...props}>
     {children}
   </h3>
 );
 
 export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement>> = ({ className, children, ...props }) => (
-  <p className={twMerge("text-xs text-slate-400", className)} {...props}>
+  <p className={twMerge("text-xs text-muted-foreground", className)} {...props}>
     {children}
   </p>
 );

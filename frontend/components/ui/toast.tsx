@@ -13,33 +13,41 @@ const icons: Record<ToastType, React.FC<{ className?: string }>> = {
 };
 
 const styles: Record<ToastType, string> = {
-  success: "bg-emerald-950/80 border-emerald-800/60 text-emerald-200",
-  error: "bg-rose-950/80 border-rose-800/60 text-rose-200",
-  warning: "bg-amber-950/80 border-amber-800/60 text-amber-200",
-  info: "bg-cyan-950/80 border-cyan-800/60 text-cyan-200",
+  success: "bg-sage-soft border-sage text-forest dark:bg-[#193328] dark:border-[#2E5745] dark:text-[#CBE6C0]",
+  error: "bg-destructive/15 border-destructive/40 text-destructive",
+  warning: "bg-lemon/70 border-[#DEC46A] text-[#5B3D0C] dark:bg-[#3A2D19] dark:border-[#5D4622] dark:text-[#F2D27A]",
+  info: "bg-[#E7F3F5] border-[#B4DCE3] text-[#154D5A] dark:bg-[#173037] dark:border-[#2B535E] dark:text-[#B9E2EA]",
 };
 
 export const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = useNotification();
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full">
+    <div
+      className="fixed bottom-20 sm:bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2.5 sm:max-w-sm"
+      aria-live="polite"
+    >
       {toasts.map((toast) => {
         const Icon = icons[toast.type];
         return (
           <div
             key={toast.id}
             className={clsx(
-              "flex items-start gap-3 p-4 rounded-xl border backdrop-blur-md shadow-lg animate-in slide-in-from-bottom-5 duration-200",
+              "flex items-start gap-3 p-4 rounded-2xl border backdrop-blur-md shadow-elevated",
               styles[toast.type]
             )}
           >
-            <Icon className="h-5 w-5 flex-shrink-0 mt-0.5" />
-            <div className="flex-1">
+            <Icon className="h-5 w-5 shrink-0 mt-0.5" />
+            <div className="flex-1 min-w-0">
               <h4 className="text-sm font-semibold">{toast.title}</h4>
               {toast.description && <p className="text-xs opacity-90 mt-0.5">{toast.description}</p>}
             </div>
-            <button onClick={() => removeToast(toast.id)} className="opacity-70 hover:opacity-100 p-0.5">
+            <button
+              type="button"
+              onClick={() => removeToast(toast.id)}
+              aria-label="Dismiss notification"
+              className="opacity-70 hover:opacity-100 p-1 rounded-lg"
+            >
               <X className="h-4 w-4" />
             </button>
           </div>

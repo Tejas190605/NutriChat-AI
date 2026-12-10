@@ -4,24 +4,24 @@ import { Button } from "./button";
 
 export interface ErrorStateProps {
   title?: string;
-  message: string;
+  description?: string;
   onRetry?: () => void;
 }
 
 export const ErrorState: React.FC<ErrorStateProps> = ({
-  title = "Something went wrong",
-  message,
+  title = "Unable to load this section",
+  description = "An unexpected issue occurred while loading data. Your local demo records remain safe.",
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center p-8 text-center bg-rose-950/20 border border-rose-900/30 rounded-xl">
-      <div className="p-3 rounded-full bg-rose-500/10 text-rose-400 mb-3">
-        <AlertTriangle className="h-6 w-6" />
+    <div className="flex flex-col items-center justify-center p-8 text-center editorial-card border-destructive/30">
+      <div className="p-3.5 rounded-full bg-destructive/10 text-destructive mb-3">
+        <AlertTriangle className="h-7 w-7" />
       </div>
-      <h3 className="text-sm font-semibold text-rose-200">{title}</h3>
-      <p className="mt-1 text-xs text-rose-300/80 max-w-md">{message}</p>
+      <h3 className="font-display text-base font-semibold text-foreground">{title}</h3>
+      <p className="mt-1.5 text-xs text-muted-foreground max-w-sm leading-relaxed">{description}</p>
       {onRetry && (
-        <Button onClick={onRetry} variant="outline" size="sm" className="mt-4 border-rose-800 text-rose-300 hover:bg-rose-900/30">
+        <Button onClick={onRetry} variant="outline" size="sm" className="mt-4">
           Try Again
         </Button>
       )}
