@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -71,8 +71,31 @@ export const LandingShowcase: React.FC = () => {
   const [activeSpot, setActiveSpot] = useState<string>("dal");
   const [rotiCount, setRotiCount] = useState<number>(2);
   const [oilTsp, setOilTsp] = useState<number>(1);
-  const [videoPlaying, setVideoPlaying] = useState(!prefersReducedMotion);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoActivated, setVideoActivated] = useState(false);
+  const videoContainerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoContainerRef.current;
+    if (!el || videoActivated) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVideoActivated(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVideoActivated(true);
+          if (!prefersReducedMotion) setVideoPlaying(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "120px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [videoActivated, prefersReducedMotion]);
 
   const plate = HERO_PLATES[plateIdx];
   const simCalories = 340 + rotiCount * 105 + oilTsp * 40;
@@ -81,6 +104,11 @@ export const LandingShowcase: React.FC = () => {
   const simFat = 7 + rotiCount * 0.8 + oilTsp * 4.5;
 
   const toggleVideo = () => {
+    if (!videoActivated) {
+      setVideoActivated(true);
+      setVideoPlaying(true);
+      return;
+    }
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
@@ -105,19 +133,15 @@ export const LandingShowcase: React.FC = () => {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.06}>
-              <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-6xl leading-[1.05]">
-                Know what&apos;s on your plate.
-              </h1>
-            </FadeIn>
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-6xl leading-[1.05]">
+              Know what&apos;s on your plate.
+            </h1>
 
-            <FadeIn delay={0.12}>
-              <p className="text-base sm:text-lg leading-relaxed text-muted-foreground max-w-xl">
-                Snap a meal. Understand your nutrition. Build better habits, one plate at a time —
-                with interactive portion sliders, 30-day diary analytics, and a transparent
-                WhatsApp workflow demo.
-              </p>
-            </FadeIn>
+            <p className="text-base sm:text-lg leading-relaxed text-muted-foreground max-w-xl">
+              Snap a meal. Understand your nutrition. Build better habits, one plate at a time —
+              with interactive portion sliders, 30-day diary analytics, and a transparent
+              WhatsApp workflow demo.
+            </p>
 
             <FadeIn delay={0.18}>
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -158,8 +182,7 @@ export const LandingShowcase: React.FC = () => {
 
           {/* Interactive Hero Plate Visual */}
           <div className="lg:col-span-6">
-            <FadeIn delay={0.14}>
-              <div className="editorial-card p-3 sm:p-4 relative">
+            <div className="editorial-card p-3 sm:p-4 relative">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 px-1">
                   <span className="text-xs font-semibold text-foreground">
                     Interactive Sample Plate · Tap a dish marker
@@ -242,7 +265,6 @@ export const LandingShowcase: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </FadeIn>
           </div>
         </div>
       </section>
@@ -416,19 +438,32 @@ export const LandingShowcase: React.FC = () => {
           {/* Culinary Video Preview */}
           <RevealOnScroll delay={0.1} className="lg:col-span-6">
             <div className="editorial-card p-4 h-full flex flex-col justify-between space-y-3">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-secondary">
-                <video
-                  ref={videoRef}
-                  src="/media/video/salad-prep.mp4"
-                  poster="/media/foods/veggie-bowl.webp"
-                  autoPlay={!prefersReducedMotion}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className="h-full w-full object-cover"
-                  aria-label="Fresh vegetable salad preparation clip"
-                />
+              <div
+                ref={videoContainerRef}
+                className="relative aspect-video w-full overflow-hidden rounded-xl bg-secondary"
+              >
+                {videoActivated ? (
+                  <video
+                    ref={videoRef}
+                    src="/media/video/salad-prep.mp4"
+                    poster="/media/foods/veggie-bowl.webp"
+                    autoPlay={!prefersReducedMotion || videoPlaying}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover"
+                    aria-label="Fresh vegetable salad preparation clip"
+                  />
+                ) : (
+                  <Image
+                    src="/media/foods/veggie-bowl.webp"
+                    alt="Fresh vegetable salad preparation preview"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-cover"
+                  />
+                )}
                 <button
                   type="button"
                   onClick={toggleVideo}
