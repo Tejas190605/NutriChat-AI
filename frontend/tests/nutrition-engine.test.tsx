@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import {
   calculateDishMacros,
   computeMacroEnergyShare,
@@ -95,7 +97,18 @@ describe("Nutrition Engine & Demo Dataset", () => {
     expect(NUTRITION_SCENARIOS).toHaveLength(25);
     expect(BASE_FOOD_RECORDS).toHaveLength(30);
     expect(FOOD_REFERENCE_ITEMS).toHaveLength(105);
-    expect(SAMPLE_SCAN_MEALS.length).toBeGreaterThanOrEqual(4);
+    expect(SAMPLE_SCAN_MEALS.length).toBeGreaterThanOrEqual(6);
     expect(build30DayMealHistory()).toHaveLength(120);
+  });
+
+  it("ensures every base food has a unique, locally existing WebP asset with zero duplicates", () => {
+    const publicDir = path.join(process.cwd(), "public");
+    const uniqueUrls = new Set(BASE_FOOD_RECORDS.map((b) => b.imageUrl));
+    expect(uniqueUrls.size).toBe(30);
+
+    for (const item of [...BASE_FOOD_RECORDS, ...NUTRITION_SCENARIOS, ...SAMPLE_SCAN_MEALS]) {
+      const cleanPath = item.imageUrl.replace(/^\/+/, "");
+      expect(fs.existsSync(path.join(publicDir, cleanPath)), `Missing asset ${item.imageUrl}`).toBe(true);
+    }
   });
 });

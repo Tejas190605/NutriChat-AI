@@ -1,67 +1,35 @@
-# NutriChat AI — Design System (V2)
+# NutriChat AI — V3 Creative Design System
 
-## 1. Brand Essence & Product Philosophy
-NutriChat AI is a warm, intelligent, approachable food companion — designed with editorial clarity rather than clinical dashboards or fitness-bro neon aesthetics.
+## 1. Creative Direction: Editorial Food Atelier × Botanical Intelligence
+Synthesized from Gate 1 visual prototyping (`docs/V3_CREATIVE_CONCEPTS.md`), NutriChat V3 rejects uniform beige SaaS admin boxes in favor of high-contrast alternating surfaces, borderless culinary photography, orbital nutrient visualizations, and slim icon-rail ergonomics.
 
-- **Core Principles**:
-  1. **Editorial Calm**: Generous whitespace, warm natural paper surfaces, and clear visual hierarchy.
-  2. **Honest Nutrition Intelligence**: Nutritional outputs are clearly framed as estimates with sources, assumptions, and uncertainty notes.
-  3. **Non-Judgmental Tone**: Never label foods as "good", "bad", "guilty", or "clean". Never flash red solely because calories exceed a target.
-  4. **Mobile-First Ergonomics**: Thumb-friendly bottom navigation with prominent Meal Scan action and >= 44px touch targets.
+- **Core Rules**:
+  1. **Surface Contrast**: Alternate bright museum Alabaster (`#FAF9F5`), Smoked Stone (`#EFECE3`), and deep Botanical Obsidian (`#0F211B`) across hero stages, scanner viewfinders, and analytical ribbons.
+  2. **Honest Food Imagery Integrity**: Every unique base food record (`BASE-01`–`BASE-30`) has a dedicated, visually audited asset with zero cross-category duplicates; illustrative items (`BASE-03`) are disclosed explicitly.
+  3. **Non-Judgmental Feedback**: Calories exceeding a target are explained neutrally without shaming labels or bright-red error alerts.
+  4. **Ergonomic Navigation**: `70px` Obsidian desktop icon-rail (`⌘K` quick jump) + floating native-style mobile bottom dock with elevated camera scan orb.
 
 ---
 
-## 2. Color System
+## 2. Color Palette & Contrast Tokens
 
-### Light Theme (Default Editorial Canvas)
 | Token | Hex | HSL | Usage |
 |---|---|---|---|
-| `--bg-canvas` | `#F8F6EF` | `46 43% 95%` | Page background (Warm Ivory) |
-| `--bg-surface` | `#FFFDF8` | `43 100% 99%` | Cards, elevated panels |
-| `--bg-muted` | `#EFECE2` | `46 28% 91%` | Secondary surfaces, table headers |
-| `--text-primary` | `#17221D` | `153 19% 11%` | Primary headings & body copy (Charcoal) |
-| `--text-secondary` | `#47554C` | `141 9% 31%` | Supporting text |
-| `--text-muted` | `#5F6E56` | `98 12% 38%` | Captions, metadata (WCAG AA >= 4.5:1 on ivory) |
-| `--brand-forest` | `#183E32` | `161 44% 17%` | Primary CTA, brand accent (Forest Green) |
-| `--brand-sage` | `#B6D7A8` | `102 38% 75%` | Soft botanical tint (Fresh Sage) |
-| `--brand-tangerine` | `#D96B27` | `23 70% 50%` | Warm culinary highlight |
-| `--brand-lavender` | `#8F82D1` | `250 47% 66%` | Secondary highlight (refined from `#B9AFE7` for contrast) |
-| `--brand-lemon` | `#F2E6A5` | `51 74% 80%` | Warm badge highlight (Lemon Cream) |
-| `--border-subtle` | `#E3DEC9` | `48 31% 84%` | Hairline borders |
+| `--background` | `#FAF9F5` | `48 40% 97%` | Light paper canvas (Alabaster) |
+| `--card` | `#FFFFFF` | `0 0% 100%` | Crisp elevated surfaces |
+| `--secondary` | `#ECE8DD` | `45 25% 91%` | Smoked Stone alternating bands |
+| `obsidian` | `#0F211B` | `160 38% 9%` | Hero plate viewfinder, Orbit canvas, desktop rail |
+| `forest` | `#183E32` | `161 44% 17%` | Primary structural ink |
+| `sage` | `#9AD18B` | `107 44% 68%` | Protein orbit, botanical verification accent |
+| `tangerine` | `#D96B27` | `23 70% 50%` | Energy arc, italic display contrast, Scan CTA |
+| `lavender` | `#8F82D1` | `250 47% 66%` | Fat orbit & comparative secondary metrics |
 
-### Dark Theme (Midnight Forest — Alternative)
-| Token | Hex | HSL | Usage |
-|---|---|---|---|
-| `--bg-canvas` | `#101C18` | `160 27% 9%` | Page background (Midnight Forest) |
-| `--bg-surface` | `#162620` | `158 27% 12%` | Cards, panels (Deep Pine) |
-| `--bg-muted` | `#1E322A` | `156 25% 16%` | Elevated controls |
-| `--text-primary` | `#F4F1E8` | `45 35% 93%` | Primary ink (Warm Cream) |
-| `--text-secondary` | `#B8C5BA` | `129 11% 75%` | Secondary ink |
-| `--brand-forest` | `#9FD08D` | `104 42% 69%` | Primary CTA in dark mode (Fresh Sage) |
-| `--border-subtle` | `#284037` | `158 23% 20%` | Hairline borders |
-
-### Semantic Nutrient Tokens
-- **Energy (Calories)**: `#D96B27` (light) / `#F49A55` (dark)
-- **Protein**: `#1B6B50` (light) / `#6ED0A6` (dark)
-- **Carbohydrates**: `#B87D14` (light) / `#F2D27A` (dark)
-- **Fats**: `#6E5BB5` (light) / `#B9AFE7` (dark)
-- **Fiber**: `#4F772D` (light) / `#A3C985` (dark)
-- **Hydration**: `#1F7A8C` (light) / `#7BC4D4` (dark)
+### Dark Theme (`Midnight Forest`)
+- Canvas `#101C18` (`160 27% 9%`), Elevated `#162620`, Ink `#F4F1E8`, Accent `#9FD08D`.
 
 ---
 
-## 3. Typography
-- **Editorial Display (`--font-display`)**: `Fraunces` (500, 600, 700) — landing headlines, section titles, food stories.
-- **UI Sans (`--font-sans`)**: `Plus Jakarta Sans` (400, 500, 600, 700) — navigation, cards, controls, body copy.
-- **Tabular Numerals**: `.tabular-nums` (`font-variant-numeric: tabular-nums`) on all calorie, gram, and chart metrics so animated counters never jitter.
-
----
-
-## 4. Spacing, Elevation & Motion Tokens
-- **Radii**: `16px` (`rounded-2xl`) cards, `12px` (`rounded-xl`) inputs/buttons, `9999px` pills.
-- **Elevation**: Soft warm border + subtle ambient shadow (`0 8px 30px -12px rgba(23, 34, 29, 0.08)`), avoiding heavy dark glassmorphism.
-- **Motion Timings**:
-  - Micro-interactions: `150ms` cubic-bezier `(0.22, 1, 0.36, 1)`
-  - Component transitions: `260ms`
-  - Route / drawer transitions: `320ms`
-  - Continuous ambient motion: slow, low-amplitude, disabled automatically under `prefers-reduced-motion: reduce` or the in-app Reduced Motion setting.
+## 3. Typography Stack
+- **Display Serif (`--font-display`)**: `Fraunces` (normal + italic `400, 500, 600, 700`) — centered monumental headlines with italic terracotta accents.
+- **UI Sans (`--font-sans`)**: `Plus Jakarta Sans` (`400, 500, 600, 700`).
+- **Telemetry Mono (`--font-mono`)**: `JetBrains Mono` (`400, 500, 600`) paired with `.tabular-nums` on kcal, grams, and optical coordinates.

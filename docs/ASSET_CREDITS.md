@@ -1,37 +1,67 @@
-# NutriChat AI — Asset Credits & Licensing
+# NutriChat AI V3 — Asset Credits, Provenance & Licensing
 
-All visual media in `frontend/public/media/` is stored locally as optimized WebP images and compressed MP4 video so the application never breaks on external hotlink rate limits.
+All food photography and culinary video are stored locally in `frontend/public/media/` (`900×675` WebP food photos, compressed H.264 MP4 prep clip) and inspected visually via `docs/media/food-contact-sheet-1.png` and `docs/media/food-contact-sheet-2.png`.
 
-## Food Photography (Unsplash License)
-All photographs below are sourced from Unsplash under the Unsplash License (free for commercial and non-commercial portfolio use, no permission required, attribution provided voluntarily).
+> Complete before/after mapping audit of V2 mistakes → V3 verified replacements is in [docs/FOOD_IMAGE_AUDIT.md](FOOD_IMAGE_AUDIT.md).
 
-| Local Asset | Dish / Category | Source URL |
-|---|---|---|
-| `/media/foods/indian-thali.webp` | Balanced Indian Thali | https://unsplash.com/photos/indian-thali-is-served-with-side-dishes-gep3f7NQzZY |
-| `/media/foods/dal-rice.webp` | Dal, Rice, Roti & Sabzi Thali | https://unsplash.com/photos/thali-meal-with-rice-and-curry-lwhJRQ1d_Do |
-| `/media/foods/paneer-curry.webp` | Paneer Curry & Rice | https://unsplash.com/photos/a-metal-bowl-filled-with-food-next-to-a-bowl-of-rice-vgTntT8PmIM |
-| `/media/foods/masala-dosa.webp` | Crispy Masala Dosa, Sambar & Chutney | https://unsplash.com/photos/dosa-with-masala-and-chutney-breakfast-5oF7d_hPJG4 |
-| `/media/foods/idli-sambar.webp` | Idli, Sambar & Chutney | https://unsplash.com/photos/idli-with-sambar-chutney-and-coffee-CBP1B46HG1I |
-| `/media/foods/rajma-chawal.webp` | Rajma Chawal & Curry | https://unsplash.com/photos/curry-and-rice-dinner-plate-ZvKo4k3xKIs |
-| `/media/foods/roti-sabzi.webp` | Whole-Wheat Roti & Curry | https://unsplash.com/photos/curry-plate-with-rice-and-flatbread-8MDSQfxbxxU |
-| `/media/foods/oatmeal-berries.webp` | Rolled Oats with Mixed Berries | https://unsplash.com/photos/a-bowl-of-oatmeal-with-raspberries-and-blueberries-ht1UiIuO8E8 |
-| `/media/foods/eggs-toast.webp` | Eggs, Greens & Whole-Grain Toast | https://unsplash.com/photos/sunny-side-up-egg-lettuce-bread-on-white-ceramic-plate-4zm5e0ZgYjE |
-| `/media/foods/avocado-eggs.webp` | Avocado Toast & Eggs | https://unsplash.com/photos/rectangular-white-platter-of-sliced-food-and-eggs-HK4n3W95F2c |
-| `/media/foods/chicken-salad.webp` | Grilled Chicken & Avocado Salad | https://unsplash.com/photos/grilled-chicken-salad-with-avocado-and-tomatoes-9TogNg01qzI |
-| `/media/foods/salmon-bowl.webp` | Salmon Rice & Edamame Bowl | https://unsplash.com/photos/fresh-colorful-poke-bowl-on-a-round-wooden-table-H-DKnqVDOUk |
-| `/media/foods/pasta-basil.webp` | Whole-Wheat Pasta in Tomato Sauce | https://unsplash.com/photos/pasta-in-tomato-sauce-PLyJqEJVre0 |
-| `/media/foods/smoothie-bowl.webp` | Berry Smoothie Bowl | https://unsplash.com/photos/white-ceramic-bowl-with-red-and-black-berries-kTsAm3qPnvE |
-| `/media/foods/yogurt-berries.webp` | Greek Yogurt & Berries | https://unsplash.com/photos/bowl-of-blackberries-and-raspberries-with-cream-SaZSR8cbwEE |
-| `/media/foods/chickpea-bowl.webp` | Mediterranean Chickpea & Hummus Bowl | https://unsplash.com/photos/hummus-with-chickpeas-in-blue-bowl-gmLrPk7BTDw |
-| `/media/foods/veggie-bowl.webp` | Roasted Vegetable Grain Bowl | https://unsplash.com/photos/silver-spoon-on-black-ceramic-bowl-with-vegetables-1SPu0KT-Ejg |
-| `/media/foods/fresh-vegetables.webp` | Fresh Market Vegetables | https://unsplash.com/photos/fresh-vegetables-on-white-surface-bRdRUUtbxO0 |
-| `/media/foods/almonds-nuts.webp` | Roasted Almonds & Nuts | https://unsplash.com/photos/brown-almonds-lot-25M1k3l4_E8 |
-| `/media/foods/fruit-bowl.webp` | Fresh Mixed Berry Bowl | https://unsplash.com/photos/red-and-brown-berries-in-white-ceramic-bowl-rdbjA7t0_vQ |
-| `/media/foods/green-tea.webp` | Brewed Green Tea | https://unsplash.com/photos/green-tea-cup |
-| `/media/foods/black-coffee.webp` | Black Coffee | https://unsplash.com/photos/black-coffee |
-| `/media/foods/tofu-scramble.webp` | Plant-Based Tofu & Tomato Bowl | https://unsplash.com/photos/corn-and-sliced-tomato-on-white-ceramic-bowl-zhkhwGrqilw |
+## 1. Photography & Asset Sources
 
-## Food Preparation Video (Pexels License)
-| Local Asset | Description | Creator / Source | License | Intended Use |
-|---|---|---|---|---|
-| `/media/video/salad-prep.mp4` | Person preparing fresh vegetable salad bowl (960x540 SD, 25fps) | Pexels Creator — https://www.pexels.com/video/a-person-preparing-a-vegetable-salad-5645038/ | Pexels License (Free commercial & portfolio use) | Landing page preparation preview (muted, inline, pause control, poster fallback) |
+- **Unsplash (Unsplash License — Free commercial & portfolio use)**
+  - `almonds-nuts.webp` — Roasted Almonds (`BASE-21`)
+  - `avocado.webp` — Fresh Halved Avocado (`BASE-20`)
+  - `avocado-eggs.webp` — Avocado Toast & Eggs (`NC-04`)
+  - `banana.webp` — Fresh Yellow Banana (`BASE-17`)
+  - `basmati-rice.webp` — Steamed Basmati Rice (`BASE-10`)
+  - `black-coffee.webp` — Black Coffee Overhead (`BASE-30`)
+  - `blueberries.webp` — Fresh Blueberries in Wooden Scoop (`BASE-19`)
+  - `boiled-eggs.webp` — Halved Hard-Boiled Eggs (`BASE-02`)
+  - `broccoli.webp` — Steamed Green Broccoli Florets (`BASE-23`)
+  - `chicken-salad.webp` — Grilled Chicken & Avocado Salad (`sample-chicken-salad`)
+  - `chickpea-bowl.webp` — Boiled Chickpeas & Hummus Bowl (`BASE-15`, `NC-09`)
+  - `dal-rice.webp` — Balanced Indian Home Thali Plate (`sample-indian-thali`, `NC-10`)
+  - `eggs-toast.webp` — Sunny-Side Egg on Avocado Toast (`sample-breakfast-eggs`, `NC-02`)
+  - `fruit-bowl.webp` — Fresh Mixed Berry Bowl
+  - `greek-yogurt.webp` — Thick Greek Yogurt Bowl (`BASE-07`)
+  - `green-tea.webp` — Brewed Green Tea Cup (`BASE-29`, `NC-20`)
+  - `idli-sambar.webp` — South Indian Idli & Chutneys (`BASE-27`, `NC-11`)
+  - `indian-thali.webp` — Traditional Indian Thali (`NC-23`)
+  - `masala-dosa.webp` — Crispy Masala Dosa, Sambar & Chutneys (`BASE-26`, `sample-masala-dosa`, `NC-05`)
+  - `oatmeal-berries.webp` — Rolled Oats & Berries (`NC-01`)
+  - `paneer-curry.webp` — Paneer Masala Curry (`NC-13`, `NC-24`)
+  - `pasta-basil.webp` — Whole-Wheat Tomato Basil Pasta (`BASE-28`, `NC-21`)
+  - `peanut-butter.webp` — Creamy Peanut Butter (`BASE-22`)
+  - `rolled-oats.webp` — Warm Oatmeal / Rolled Oats Bowl (`BASE-01`)
+  - `roti-sabzi.webp` — Indian Curry & Flatbread
+  - `salmon-bowl.webp` — Salmon, Brown Rice & Edamame Bowl (`sample-salmon-bowl`, `NC-08`)
+  - `smoothie-bowl.webp` — Berry Smoothie Bowl (`NC-15`)
+  - `tofu-cubes.webp` — Pan-Seared Firm Tofu (`BASE-08`)
+  - `tofu-scramble.webp` — Plant-Based Tofu Bowl
+  - `veggie-bowl.webp` — Roasted Vegetable Grain Bowl (`NC-14`, `NC-25`)
+  - `whey-protein.webp` — Vanilla Whey Protein Isolate Scoop (`BASE-16`)
+  - `yogurt-berries.webp` — Yogurt & Berries (`NC-18`)
+
+- **Wikimedia Commons / Wikipedia Commons (CC0 / CC BY / CC BY-SA)**
+  - `apple.webp` — Fresh Red Apples (`BASE-18`)
+  - `brown-rice.webp` — Cooked Brown Rice Bowl, CC BY 2.0 (`BASE-11`)
+  - `chapati-roti.webp` — Whole-Wheat Indian Chapatis (`BASE-12`)
+  - `cooked-quinoa.webp` — Cooked Quinoa Grain, CC BY-SA 3.0 (`BASE-09`)
+  - `curd-dahi.webp` — Traditional Earthen Curd / Dahi
+  - `dhokla-platter.webp` — Gujarati Khaman Dhokla
+  - `grilled-chicken.webp` — Sliced Grilled Chicken Breast, CC BY 2.0 (`BASE-04`, `NC-12`)
+  - `khichdi-bowl.webp` — Cooked Dal Khichdi
+  - `moong-dal.webp` — Dal Tadka, CC BY-SA 4.0 by Wind Hashira (`BASE-13`)
+  - `paneer-cubes.webp` — Fresh Uncooked Paneer Block & Cubes (`BASE-06`)
+  - `paratha-plate.webp` — Triangular Whole-Wheat Paratha (`NC-03`)
+  - `poha-breakfast.webp` — Cooked Kanda Poha, CC BY-SA 4.0 by Siddhesh (`sample-kanda-poha`)
+  - `rajma-chawal.webp` — Rajma Masala Kidney Bean Curry (`BASE-14`, `NC-07`)
+  - `salmon-fillet.webp` — Grilled Salmon Fillet, CC0 (`BASE-05`, `NC-22`)
+  - `spinach-sabzi.webp` — Palak Spinach Greens (`BASE-24`)
+  - `sprouts-bowl.webp` — Organic Mixed Sprouts
+  - `sweet-potato.webp` — Whole Baked/Raw Sweet Potatoes (`BASE-25`)
+  - `upma-bowl.webp` — South Indian Upma on Banana Leaf
+
+- **Original Generated Culinary Visual (Explicitly Labeled in UI as Representative Illustration)**
+  - `egg-whites.webp` — Snowy folded egg-white omelet & boiled yolk-free egg-white halves (`BASE-03`, marked `provenanceNote: "Illustrative dish image"` — never presented as a live user meal upload).
+
+## 2. Culinary Video
+- `frontend/public/media/video/salad-prep.mp4` — Person preparing fresh vegetable salad bowl (960×540 SD, 25fps), Pexels License (https://www.pexels.com/video/a-person-preparing-a-vegetable-salad-5645038/), muted, inline, accessible Pause/Play toggle, poster-first `/media/foods/veggie-bowl.webp` loaded cleanly on scroll/click.

@@ -15,6 +15,7 @@ import {
   Upload,
 } from "lucide-react";
 import { BASE_FOOD_RECORDS, SAMPLE_SCAN_MEALS, SampleScanMeal } from "@/lib/demo-nutrition-data";
+import { FoodImage } from "@/components/ui/FoodImage";
 import {
   calculateDishMacros,
   computeMacroEnergyShare,
@@ -321,15 +322,15 @@ export const MealScanner: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1.5">
           <DemoDisclosure variant="sample-analysis" text={analysisLabel} />
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-foreground">
-            Interactive AI Meal Scanner
+          <h1 className="font-display text-3xl sm:text-5xl font-normal text-foreground tracking-tight">
+            Interactive <span className="italic text-[#C85A24] dark:text-[#F49A55]">AI Meal Scanner</span>
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
-            Inspect pre-annotated dishes, upload a meal photo, or describe your plate. Review
-            assumptions, adjust portion grams and cooking oil, and save only when verified.
+            Inspect 6 pre-annotated meal plates with optical markers, upload a photo, or match by
+            text. Review assumptions, tune cooking oil grams, and confirm to your diary.
           </p>
         </div>
 
@@ -349,7 +350,7 @@ export const MealScanner: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => fileInputRef.current?.click()}
-            className="gap-1.5"
+            className="gap-1.5 rounded-full"
           >
             <Upload className="h-4 w-4" /> Upload / Camera
           </Button>
@@ -357,25 +358,25 @@ export const MealScanner: React.FC = () => {
             variant="ghost"
             size="sm"
             onClick={() => loadSample(selectedSample)}
-            className="gap-1.5"
+            className="gap-1.5 rounded-full"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Reset Plate
           </Button>
         </div>
       </div>
 
-      {/* Step 1: Preloaded Annotated Samples + Upload Dropzone + Text */}
-      <div className="editorial-card p-4 space-y-4">
+      {/* Step 1: 6 Visual Sample Cards + Dropzone + Text */}
+      <div className="rounded-3xl border border-border bg-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Step 1 · Choose a Pre-Annotated Sample Meal or Upload Your Own
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            Step 1 · Select Pre-Annotated Sample Plate or Upload Photo
           </span>
-          <span className="text-[11px] text-muted-foreground" aria-live="polite">
+          <span className="font-mono text-[11px] text-[#186A4D] dark:text-[#9AD18B]" aria-live="polite">
             {statusMessage}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           {SAMPLE_SCAN_MEALS.map((sample) => {
             const active = mode === "sample" && selectedSample.id === sample.id;
             return (
@@ -384,20 +385,26 @@ export const MealScanner: React.FC = () => {
                 type="button"
                 onClick={() => loadSample(sample)}
                 className={clsx(
-                  "rounded-xl border p-2.5 text-left transition-all cursor-pointer",
+                  "rounded-2xl border overflow-hidden text-left transition-all cursor-pointer group",
                   active
-                    ? "border-primary bg-sage-soft/50 dark:bg-forest-700 ring-1 ring-primary"
-                    : "border-border bg-card hover:bg-secondary/60"
+                    ? "border-[#0F211B] bg-[#0F211B] text-[#FAF9F5] ring-2 ring-[#D96B27]"
+                    : "border-border bg-background hover:border-primary/45"
                 )}
               >
-                <p className="text-xs font-semibold text-foreground line-clamp-1">{sample.title}</p>
-                <p className="text-[11px] text-muted-foreground">{sample.cuisine} · {sample.items.length} dishes</p>
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <FoodImage src={sample.imageUrl} alt={sample.title} className="h-full w-full" sizes="180px" />
+                </div>
+                <div className="p-2.5">
+                  <p className="text-[11px] font-semibold line-clamp-1">{sample.title}</p>
+                  <p className={clsx("text-[10px] font-mono", active ? "text-[#9AD18B]" : "text-muted-foreground")}>
+                    {sample.cuisine} · {sample.items.length}
+                  </p>
+                </div>
               </button>
             );
           })}
         </div>
 
-        {/* Drag/drop + Quick Text bar */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
           <div
             onDragOver={(e) => e.preventDefault()}
@@ -412,12 +419,11 @@ export const MealScanner: React.FC = () => {
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") fileInputRef.current?.click();
             }}
-            className="flex items-center gap-3 rounded-xl border border-dashed border-border bg-secondary/40 px-4 py-3 text-xs text-muted-foreground hover:border-primary cursor-pointer transition-colors"
+            className="flex items-center gap-3 rounded-2xl border border-dashed border-border bg-secondary/45 px-4 py-3 text-xs text-muted-foreground hover:border-primary cursor-pointer transition-colors"
           >
-            <ImagePlus className="h-5 w-5 text-primary shrink-0" />
+            <ImagePlus className="h-5 w-5 text-[#D96B27] shrink-0" />
             <span>
-              <strong className="text-foreground">Drop a meal photo</strong> or tap to choose / open
-              mobile camera (JPG, PNG, WebP)
+              <strong className="text-foreground">Drop a meal photo</strong> or tap for mobile camera (JPG, PNG, WebP)
             </span>
           </div>
 
@@ -428,26 +434,25 @@ export const MealScanner: React.FC = () => {
               onChange={(e) => setManualQuery(e.target.value)}
               aria-label="Describe meal items by text"
             />
-            <Button type="submit" variant="secondary" size="md" className="shrink-0 gap-1.5 px-4">
+            <Button type="submit" variant="secondary" size="md" className="shrink-0 gap-1.5 px-4 rounded-xl">
               <FileText className="h-4 w-4" /> Match
             </Button>
           </form>
         </div>
       </div>
 
-      {/* Main Split Workspace: Visual Overlay + Editable Dish List */}
+      {/* Main Optical Viewfinder & Telemetry Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Image & Detection Overlay + Live Macro Totals */}
         <div className="lg:col-span-6 space-y-5">
-          <div className="editorial-card p-3 sm:p-4 space-y-3">
+          <div className="rounded-3xl bg-[#0F211B] text-[#FAF9F5] border border-[#1E3B30] p-4 space-y-3 shadow-elevated">
             <div className="flex items-center justify-between text-xs px-1">
-              <span className="font-semibold text-foreground flex items-center gap-1.5">
-                <Camera className="h-4 w-4 text-primary" />
+              <span className="font-medium flex items-center gap-2">
+                <Camera className="h-4 w-4 text-[#9AD18B]" />
                 {mode === "sample" ? selectedSample.title : mealTitle}
               </span>
-              <Badge variant={mode === "sample" ? "warning" : "info"}>
+              <span className="font-mono text-[10px] uppercase tracking-wider rounded-full bg-white/10 px-2.5 py-0.5 text-[#F49A55]">
                 {mode === "sample" ? "Sample Fixture" : "Review Mode"}
-              </Badge>
+              </span>
             </div>
 
             <DetectionOverlay
@@ -459,62 +464,39 @@ export const MealScanner: React.FC = () => {
               selectedId={selectedItemId}
               onSelect={(id) => setSelectedItemId(id)}
             />
-          </div>
 
-          {/* Step 4: Live Meal Nutrition Totals */}
-          <div className="editorial-card p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl font-semibold text-foreground">
-                Estimated Meal Totals
-              </h2>
-              <span className="text-xs text-muted-foreground">Updates as you edit dishes</span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Calories</p>
-                <p className="font-display text-2xl font-semibold text-tangerine dark:text-tangerine-soft">
-                  <AnimatedCounter value={totals.calories} />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Protein</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.protein_g} decimals={1} suffix="g" />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Carbs</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.carbs_g} decimals={1} suffix="g" />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Fat</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.fat_g} decimals={1} suffix="g" />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3 col-span-2 sm:col-span-1">
-                <p className="text-[11px] text-muted-foreground">Fiber</p>
-                <p className="font-display text-xl font-semibold text-foreground tabular-nums">
-                  {totals.fiber_g !== null ? `${totals.fiber_g}g` : "—"}
-                </p>
-              </div>
-            </div>
-
-            {/* Energy Share Split Bar */}
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-[11px] text-muted-foreground tabular-nums">
-                <span>Macro energy share</span>
-                <span>
-                  P {energyShare.proteinPct}% · C {energyShare.carbsPct}% · F {energyShare.fatPct}%
+            {/* Integrated Dark Telemetry Macro Bar */}
+            <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9AD18B]">
+                  Live Meal Telemetry
+                </span>
+                <span className="font-display text-3xl text-white tabular-nums">
+                  <AnimatedCounter value={totals.calories} /> <span className="text-xs font-sans text-white/60">kcal</span>
                 </span>
               </div>
-              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-secondary">
-                <div style={{ width: `${energyShare.proteinPct}%`, backgroundColor: "var(--nutrient-protein)" }} />
-                <div style={{ width: `${energyShare.carbsPct}%`, backgroundColor: "var(--nutrient-carbs)" }} />
-                <div style={{ width: `${energyShare.fatPct}%`, backgroundColor: "var(--nutrient-fat)" }} />
+              <div className="grid grid-cols-4 gap-2 font-mono text-xs tabular-nums">
+                <div className="rounded-xl bg-black/25 p-2.5 text-center">
+                  <span className="block text-[9px] text-[#9AD18B]">PROTEIN</span>
+                  <AnimatedCounter value={totals.protein_g} decimals={1} suffix="g" />
+                </div>
+                <div className="rounded-xl bg-black/25 p-2.5 text-center">
+                  <span className="block text-[9px] text-[#F2E6A5]">CARBS</span>
+                  <AnimatedCounter value={totals.carbs_g} decimals={1} suffix="g" />
+                </div>
+                <div className="rounded-xl bg-black/25 p-2.5 text-center">
+                  <span className="block text-[9px] text-[#B9AFE7]">FAT</span>
+                  <AnimatedCounter value={totals.fat_g} decimals={1} suffix="g" />
+                </div>
+                <div className="rounded-xl bg-black/25 p-2.5 text-center">
+                  <span className="block text-[9px] text-[#7BC4D4]">FIBER</span>
+                  <span>{totals.fiber_g !== null ? `${totals.fiber_g}g` : "—"}</span>
+                </div>
+              </div>
+              <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div style={{ width: `${energyShare.proteinPct}%`, backgroundColor: "#9AD18B" }} />
+                <div style={{ width: `${energyShare.carbsPct}%`, backgroundColor: "#F2E6A5" }} />
+                <div style={{ width: `${energyShare.fatPct}%`, backgroundColor: "#B9AFE7" }} />
               </div>
             </div>
           </div>
