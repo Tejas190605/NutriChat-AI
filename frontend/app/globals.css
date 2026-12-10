@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    /* Light-First Warm Editorial Theme */
-    --background: 46 43% 95%; /* Warm Ivory #F8F6EF */
-    --foreground: 153 19% 11%; /* Charcoal #17221D */
+    /* V3 Editorial Alabaster & Botanical Obsidian System */
+    --background: 48 40% 97%; /* Crisp Alabaster #FAF9F5 */
+    --foreground: 155 24% 9%; /* Deep Botanical Ink #111D18 */
 
-    --card: 43 100% 99%; /* Soft Linen #FFFDF8 */
-    --card-foreground: 153 19% 11%;
+    --card: 0 0% 100%; /* Crisp Pure White #FFFFFF */
+    --card-foreground: 155 24% 9%;
 
-    --popover: 43 100% 99%;
-    --popover-foreground: 153 19% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 24% 9%;
 
     --primary: 161 44% 17%; /* Forest Green #183E32 */
-    --primary-foreground: 46 43% 97%;
+    --primary-foreground: 48 40% 97%;
 
-    --secondary: 46 28% 91%; /* Warm Oat #EFECE2 */
-    --secondary-foreground: 153 19% 14%;
+    --secondary: 45 25% 91%; /* Smoked Stone #ECE8DD */
+    --secondary-foreground: 155 24% 12%;
 
-    --muted: 46 25% 90%;
-    --muted-foreground: 98 12% 36%; /* Accessible Olive */
+    --muted: 45 22% 91%;
+    --muted-foreground: 150 10% 35%; /* High-contrast Olive Slate */
 
     --accent: 102 38% 75%; /* Fresh Sage #B6D7A8 */
     --accent-foreground: 161 44% 14%;
@@ -29,15 +29,15 @@
     --destructive: 12 65% 42%;
     --destructive-foreground: 46 43% 98%;
 
-    --border: 46 26% 84%;
-    --input: 46 26% 82%;
+    --border: 44 20% 85%;
+    --input: 44 20% 82%;
     --ring: 161 44% 24%;
 
     --radius: 0.875rem;
 
     /* Semantic Nutrition Tokens */
     --nutrient-calories: #D96B27;
-    --nutrient-protein: #1B6B50;
+    --nutrient-protein: #186A4D;
     --nutrient-carbs: #B87D14;
     --nutrient-fat: #6E5BB5;
     --nutrient-fiber: #4F772D;
@@ -104,7 +104,15 @@
 }
 
 .editorial-card {
-  @apply bg-card text-card-foreground border border-border rounded-2xl shadow-soft;
+  @apply bg-card text-card-foreground border border-border rounded-2xl shadow-subtle;
+}
+
+.atelier-stage {
+  @apply bg-[#0F211B] text-[#FAF9F5] border border-[#223A31];
+}
+
+.atelier-hairline {
+  @apply border-border/80;
 }
 
 .botanical-surface {

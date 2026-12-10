@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "NutriChat AI — Know what's on your plate";
+export const alt = "NutriChat AI V3 — Know what's on your plate";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #F8F6EF 0%, #EFECE2 65%, #E4EEDB 100%)",
-          color: "#17221D",
+          background: "#0F211B",
+          color: "#FAF9F5",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -28,60 +28,48 @@ export default function OpenGraphImage() {
               height: "56px",
               borderRadius: "16px",
               background: "#183E32",
+              border: "2px solid #9AD18B",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#B6D7A8",
+              color: "#9AD18B",
               fontSize: "28px",
               fontWeight: 700,
             }}
           >
             N
           </div>
-          <span style={{ fontSize: "28px", fontWeight: 700, color: "#183E32" }}>
-            NutriChat AI
+          <span style={{ fontSize: "30px", fontWeight: 700, color: "#FAF9F5" }}>
+            NutriChat.
           </span>
           <span
             style={{
               marginLeft: "auto",
-              padding: "8px 18px",
+              padding: "8px 20px",
               borderRadius: "999px",
-              background: "#183E32",
-              color: "#F8F6EF",
+              background: "#D96B27",
+              color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: 600,
             }}
           >
-            Interactive Food Intelligence
+            Food Intelligence Atelier
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "880px" }}>
-          <div style={{ fontSize: "68px", fontWeight: 700, lineHeight: 1.08, color: "#17221D" }}>
-            Know what&apos;s on your plate.
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "920px" }}>
+          <div style={{ fontSize: "70px", fontWeight: 600, lineHeight: 1.04, color: "#FAF9F5" }}>
+            Know what&apos;s <span style={{ color: "#F49A55", fontStyle: "italic" }}>on your plate.</span>
           </div>
-          <div style={{ fontSize: "28px", lineHeight: 1.4, color: "#47554C" }}>
-            Snap a meal, inspect detected dishes, scale portions dynamically, and explore 30-day nutrition analytics.
+          <div style={{ fontSize: "26px", color: "#C5D4CA", lineHeight: 1.38 }}>
+            Optical AI meal scanner, interactive Portion Lab, 30 verified base foods, 12+ nutrition charts, and WhatsApp workflow simulator.
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-          {["AI Meal Scanner", "Portion Lab", "30-Day Analytics", "WhatsApp Demo"].map((pill) => (
-            <div
-              key={pill}
-              style={{
-                padding: "10px 20px",
-                borderRadius: "999px",
-                background: "#FFFDF8",
-                border: "1px solid #D5CEB8",
-                fontSize: "20px",
-                fontWeight: 600,
-                color: "#183E32",
-              }}
-            >
-              {pill}
-            </div>
-          ))}
+        <div style={{ display: "flex", gap: "20px", fontSize: "19px", color: "#9AD18B", fontWeight: 600 }}>
+          <span>● 6 Pre-Annotated Plates</span>
+          <span>● 30/30 Unique Food Assets</span>
+          <span>● 25 Scenarios &amp; No Sign-Up Demo</span>
         </div>
       </div>
     ),

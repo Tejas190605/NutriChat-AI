@@ -1,16 +1,19 @@
-# NutriChat AI — UI/UX Design Case Study
+# NutriChat AI V3 — UI/UX Design Case Study
 
-The full interactive visual version of this case study is published at:
-`https://nutrichat-ai.vercel.app/case-study`
+Published interactively at https://nutrichat-ai.vercel.app/case-study.
 
-## 1. Original UX Audit (`docs/screenshots/baseline/`)
-- **Overloaded Main Dashboard**: V1 stacked summary KPIs, charts, 25 nutrition scenarios, a meal/day comparison widget, a full data table, and food reference search inside `/dashboard`.
-- **Unauthenticated Identity Bug**: V1's topbar displayed `"Tejas Admin / Administrator"` and `"2"` fake notifications even in guest demo mode.
-- **Mobile Overflow**: At `390×844`, the V1 profile `<select>` overflowed the viewport horizontally (`docs/screenshots/baseline/07-dashboard-mobile.png`).
-- **Mock-Only Scanner & Empty Analytics**: V1 `/dashboard/meal-analysis` relied on a hardcoded `setTimeout` mock; V1 `/dashboard/analytics` rendered an empty chart container without authentication.
+## 1. Honest Rejection of V2 & Root Cause Analysis
+Although V2 resolved the unauthenticated identity leak (`"Tejas Admin"`) and separated routes, an unsparing production visual audit revealed clear product and design failures:
+- **Food Photography Mismatches**: `Apple` and `Banana` shared `fruit-bowl.webp` (berries), `Black Coffee` displayed a milk latte art shot, `Avocado` displayed toast & eggs, and `Brown Rice` showed a salmon bowl.
+- **Generic Admin Look & Weak Contrast**: Stacked `w-64` left-sidebar, monotonous warm-beige backgrounds across every page, 4-card KPI boxes, oversized uniform 3-column food cards, and a standard single calorie ring.
 
-## 2. Design Decisions
-- **Warm Editorial Identity**: Light-first Warm Ivory (`#F8F6EF`), Forest Green (`#183E32`), Fresh Sage (`#B6D7A8`), Tangerine (`#D96B27`), Soft Lavender (`#8F82D1`), and Midnight Forest (`#101C18`) dark theme.
-- **Non-Judgmental Feedback**: Replaced punitive red indicators and moral food terminology with neutral calorie variance and educational portion controls.
-- **Honest Spatial Overlays**: Interactive hotspots appear only on pre-annotated sample plates with verified coordinates (`Balanced Indian Home Thali`, `Masala Dosa`, `Salmon Bowl`, `Chicken Salad`), never fabricated on arbitrary uploads.
-- **Performance Discipline**: Heavy Recharts visualizations are isolated to `/analytics`, `/compare`, and `/progress`, keeping `/` fast with lightweight SVG visuals and local WebP/MP4 media.
+## 2. Visual Research & Gate 1 Three-Concept Exploration
+Studied live references (Cal AI, MacroFactor, Lifesum, Foodvisor, Apple Health, Cronometer, YAZIO — documented in `docs/V3_VISUAL_RESEARCH.md`) and built **three genuinely distinct Chromium prototypes** before coding V3 (`docs/V3_CREATIVE_CONCEPTS.md`):
+- **Concept A (`concept-a-editorial.png`)**: High-end Editorial Food Atelier (`Fraunces` + `Plus Jakarta Sans`, architectural hairlines, dark obsidian bands).
+- **Concept B (`concept-b-ai-telemetry.png`)**: Minimal Futuristic AI Telemetry (`Space Grotesk` + `JetBrains Mono`, slim 64px icon rail, HUD viewfinder).
+- **Concept C (`concept-c-wellness.png`)**: Contemporary Botanical Wellness Companion (centered serif display hero over expansive plate canvas, segmented macro orbit, floating pill dock, sticky food category rail).
+
+**Winner (Atelier × Botanical Synthesis)**: Centered hero plate stage + `68px` Obsidian Desktop Icon Rail & Mobile Pill Dock + Segmented Nutrition Orbit Dashboard + Optical Camera Scanner + Sticky Category Food Index.
+
+## 3. Verified Food Image Audit (30/30 Unique Assets)
+All 30 base foods (`BASE-01`–`BASE-30`) were visually inspected on `docs/media/food-contact-sheet-1.png` and `docs/media/food-contact-sheet-2.png` (`docs/FOOD_IMAGE_AUDIT.md`), achieving zero duplicated images across unique base records.

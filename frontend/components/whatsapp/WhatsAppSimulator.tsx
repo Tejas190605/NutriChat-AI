@@ -59,6 +59,21 @@ const WA_SCENARIOS: WaScenario[] = [
       { name: "Coconut & Mint Chutneys", serving: "50g", kcal: 85, protein: 1.4, carbs: 4.5, fat: 7.2 },
     ],
   },
+  {
+    id: "wa-poha",
+    label: "Kanda Poha Morning Plate",
+    dishTitle: "Spiced Kanda Poha & Roasted Peanuts",
+    imageUrl: "/media/foods/poha-breakfast.webp",
+    clarificationPrompt: "Identified Kanda Poha! Roughly how many roasted peanuts were tossed in?",
+    clarificationOptions: [
+      { label: "Light garnish (~1 tbsp peanuts)", extraKcal: 0, extraFat: 0 },
+      { label: "Generous crunch (+2 tbsp peanuts & oil)", extraKcal: 110, extraFat: 9.2 },
+    ],
+    baseItems: [
+      { name: "Cooked Kanda Poha", serving: "1 bowl (200g)", kcal: 245, protein: 5.2, carbs: 46, fat: 4.5 },
+      { name: "Roasted Peanuts Garnish", serving: "18g", kcal: 105, protein: 4.5, carbs: 3.1, fat: 8.8 },
+    ],
+  },
 ];
 
 export const WhatsAppSimulator: React.FC = () => {
@@ -116,7 +131,7 @@ export const WhatsAppSimulator: React.FC = () => {
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {WA_SCENARIOS.map((item) => (
               <button
                 key={item.id}
@@ -177,7 +192,7 @@ export const WhatsAppSimulator: React.FC = () => {
 
       {/* Interactive Phone Frame */}
       <div className="lg:col-span-7 flex justify-center">
-        <div className="w-full max-w-[420px] rounded-[2rem] border-4 border-charcoal dark:border-[#2C473D] bg-[#EFEAE2] dark:bg-[#0D1613] shadow-elevated overflow-hidden flex flex-col">
+        <div className="w-full max-w-[410px] rounded-[2.5rem] border-[6px] border-[#0F211B] dark:border-[#2C473D] bg-[#EFEAE2] dark:bg-[#0D1613] shadow-elevated overflow-hidden flex flex-col">
           {/* WhatsApp Header */}
           <div className="bg-forest px-4 py-3.5 text-ivory flex items-center justify-between">
             <div className="flex items-center gap-3">

@@ -14,6 +14,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
         display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         background: "hsl(var(--background))",
@@ -49,12 +50,15 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        ivory: "#F8F6EF",
+        ivory: "#FAF9F5",
+        obsidian: "#0F211B",
+        stone: "#EFECE3",
         forest: {
           DEFAULT: "#183E32",
-          900: "#101C18",
-          800: "#162620",
-          700: "#1E322A",
+          950: "#0B1713",
+          900: "#0F211B",
+          800: "#162C24",
+          700: "#1E3A30",
         },
         sage: {
           DEFAULT: "#B6D7A8",

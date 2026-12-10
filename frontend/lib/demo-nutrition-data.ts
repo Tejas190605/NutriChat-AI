@@ -14,6 +14,7 @@ export interface NutritionFoodRef {
   fat_g: number;
   fiber_g: number;
   imageUrl: string;
+  provenanceNote?: string;
   referenceSource: string;
   supportedUnits: HouseholdUnit[];
   unitWeights?: {
@@ -38,6 +39,7 @@ export interface BaseFoodRecord {
   fat_g: number;
   fiber_g: number;
   imageUrl: string;
+  provenanceNote?: string;
   referenceSource: string;
   supportedUnits: HouseholdUnit[];
   unitWeights?: {
@@ -154,7 +156,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 34.0,
     fat_g: 3.5,
     fiber_g: 5.0,
-    imageUrl: "/media/foods/oatmeal-berries.webp",
+    imageUrl: "/media/foods/rolled-oats.webp",
     referenceSource: "USDA FoodData Central (Oats, raw)",
     supportedUnits: ["g", "cup", "tbsp"],
     unitWeights: { cupGrams: 80 },
@@ -171,7 +173,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 0.4,
     fat_g: 5.0,
     fiber_g: 0,
-    imageUrl: "/media/foods/eggs-toast.webp",
+    imageUrl: "/media/foods/boiled-eggs.webp",
     referenceSource: "USDA FoodData Central (Egg, whole, boiled)",
     supportedUnits: ["piece", "g"],
     unitWeights: { pieceGrams: 50 },
@@ -188,7 +190,8 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 0.7,
     fat_g: 0.2,
     fiber_g: 0,
-    imageUrl: "/media/foods/eggs-toast.webp",
+    imageUrl: "/media/foods/egg-whites.webp",
+    provenanceNote: "Illustrative dish image",
     referenceSource: "USDA FoodData Central (Egg white)",
     supportedUnits: ["g", "piece", "cup"],
     unitWeights: { pieceGrams: 33, cupGrams: 243 },
@@ -205,7 +208,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 0,
     fat_g: 5.4,
     fiber_g: 0,
-    imageUrl: "/media/foods/chicken-salad.webp",
+    imageUrl: "/media/foods/grilled-chicken.webp",
     referenceSource: "USDA FoodData Central (Chicken breast, grilled)",
     supportedUnits: ["g", "serving"],
   },
@@ -221,7 +224,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 0,
     fat_g: 13.0,
     fiber_g: 0,
-    imageUrl: "/media/foods/salmon-bowl.webp",
+    imageUrl: "/media/foods/salmon-fillet.webp",
     referenceSource: "USDA FoodData Central (Salmon, cooked)",
     supportedUnits: ["g", "serving"],
   },
@@ -237,7 +240,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 3.5,
     fat_g: 14.0,
     fiber_g: 0,
-    imageUrl: "/media/foods/paneer-curry.webp",
+    imageUrl: "/media/foods/paneer-cubes.webp",
     referenceSource: "Reference Dairy Estimate (Low-fat cottage cheese)",
     supportedUnits: ["g", "serving", "cup"],
     unitWeights: { cupGrams: 150 },
@@ -254,7 +257,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 6.0,
     fat_g: 0.5,
     fiber_g: 0,
-    imageUrl: "/media/foods/yogurt-berries.webp",
+    imageUrl: "/media/foods/greek-yogurt.webp",
     referenceSource: "USDA FoodData Central (Greek yogurt, nonfat)",
     supportedUnits: ["g", "cup", "bowl", "tbsp"],
     unitWeights: { cupGrams: 170, bowlGrams: 200 },
@@ -271,7 +274,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 3.0,
     fat_g: 7.5,
     fiber_g: 1.5,
-    imageUrl: "/media/foods/tofu-scramble.webp",
+    imageUrl: "/media/foods/tofu-cubes.webp",
     referenceSource: "USDA FoodData Central (Tofu, firm)",
     supportedUnits: ["g", "serving", "cup"],
     unitWeights: { cupGrams: 126 },
@@ -288,7 +291,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 39.4,
     fat_g: 3.6,
     fiber_g: 5.2,
-    imageUrl: "/media/foods/veggie-bowl.webp",
+    imageUrl: "/media/foods/cooked-quinoa.webp",
     referenceSource: "USDA FoodData Central (Quinoa, cooked)",
     supportedUnits: ["g", "cup", "bowl"],
     unitWeights: { cupGrams: 185, bowlGrams: 220 },
@@ -305,7 +308,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 44.5,
     fat_g: 0.4,
     fiber_g: 0.6,
-    imageUrl: "/media/foods/dal-rice.webp",
+    imageUrl: "/media/foods/basmati-rice.webp",
     referenceSource: "USDA FoodData Central (White rice, cooked)",
     supportedUnits: ["g", "cup", "bowl"],
     unitWeights: { cupGrams: 160, bowlGrams: 200 },
@@ -322,7 +325,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 44.8,
     fat_g: 1.8,
     fiber_g: 3.5,
-    imageUrl: "/media/foods/salmon-bowl.webp",
+    imageUrl: "/media/foods/brown-rice.webp",
     referenceSource: "USDA FoodData Central (Brown rice, cooked)",
     supportedUnits: ["g", "cup", "bowl"],
     unitWeights: { cupGrams: 195, bowlGrams: 220 },
@@ -339,7 +342,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 21.0,
     fat_g: 0.8,
     fiber_g: 2.8,
-    imageUrl: "/media/foods/roti-sabzi.webp",
+    imageUrl: "/media/foods/chapati-roti.webp",
     referenceSource: "Indian Home-Style Chapati Reference (40g atta)",
     supportedUnits: ["piece", "g"],
     unitWeights: { pieceGrams: 40 },
@@ -356,7 +359,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 38.6,
     fat_g: 0.8,
     fiber_g: 15.0,
-    imageUrl: "/media/foods/dal-rice.webp",
+    imageUrl: "/media/foods/moong-dal.webp",
     referenceSource: "Standard Cooked Yellow Lentil Reference",
     supportedUnits: ["bowl", "cup", "g"],
     unitWeights: { bowlGrams: 200, cupGrams: 200 },
@@ -407,7 +410,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 1.5,
     fat_g: 0.5,
     fiber_g: 0,
-    imageUrl: "/media/foods/smoothie-bowl.webp",
+    imageUrl: "/media/foods/whey-protein.webp",
     referenceSource: "Standard Whey Isolate Label Reference",
     supportedUnits: ["serving", "g"],
   },
@@ -423,7 +426,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 27.0,
     fat_g: 0.4,
     fiber_g: 3.1,
-    imageUrl: "/media/foods/fruit-bowl.webp",
+    imageUrl: "/media/foods/banana.webp",
     referenceSource: "USDA FoodData Central (Banana, raw)",
     supportedUnits: ["piece", "g"],
     unitWeights: { pieceGrams: 118 },
@@ -440,7 +443,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 25.0,
     fat_g: 0.3,
     fiber_g: 4.4,
-    imageUrl: "/media/foods/fruit-bowl.webp",
+    imageUrl: "/media/foods/apple.webp",
     referenceSource: "USDA FoodData Central (Apple, raw)",
     supportedUnits: ["piece", "g"],
     unitWeights: { pieceGrams: 182 },
@@ -457,7 +460,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 14.5,
     fat_g: 0.3,
     fiber_g: 2.4,
-    imageUrl: "/media/foods/fruit-bowl.webp",
+    imageUrl: "/media/foods/blueberries.webp",
     referenceSource: "USDA FoodData Central (Blueberries, raw)",
     supportedUnits: ["g", "cup"],
     unitWeights: { cupGrams: 148 },
@@ -474,7 +477,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 6.4,
     fat_g: 11.0,
     fiber_g: 5.0,
-    imageUrl: "/media/foods/avocado-eggs.webp",
+    imageUrl: "/media/foods/avocado.webp",
     referenceSource: "USDA FoodData Central (Avocado, raw)",
     supportedUnits: ["g", "slice", "piece"],
     unitWeights: { pieceGrams: 150, sliceGrams: 25 },
@@ -507,7 +510,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 3.2,
     fat_g: 8.0,
     fiber_g: 1.1,
-    imageUrl: "/media/foods/almonds-nuts.webp",
+    imageUrl: "/media/foods/peanut-butter.webp",
     referenceSource: "USDA FoodData Central (Peanut butter)",
     supportedUnits: ["tbsp", "tsp", "g"],
   },
@@ -523,7 +526,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 10.5,
     fat_g: 0.6,
     fiber_g: 4.8,
-    imageUrl: "/media/foods/fresh-vegetables.webp",
+    imageUrl: "/media/foods/broccoli.webp",
     referenceSource: "USDA FoodData Central (Broccoli, steamed)",
     supportedUnits: ["g", "cup", "bowl"],
     unitWeights: { cupGrams: 156, bowlGrams: 180 },
@@ -540,7 +543,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 6.5,
     fat_g: 2.2,
     fiber_g: 3.8,
-    imageUrl: "/media/foods/fresh-vegetables.webp",
+    imageUrl: "/media/foods/spinach-sabzi.webp",
     referenceSource: "USDA Spinach + Light Oil Estimate",
     supportedUnits: ["g", "bowl", "cup"],
     unitWeights: { bowlGrams: 150, cupGrams: 180 },
@@ -557,7 +560,7 @@ export const BASE_FOOD_RECORDS: BaseFoodRecord[] = [
     carbs_g: 31.0,
     fat_g: 0.2,
     fiber_g: 4.5,
-    imageUrl: "/media/foods/fresh-vegetables.webp",
+    imageUrl: "/media/foods/sweet-potato.webp",
     referenceSource: "USDA FoodData Central (Sweet potato, baked)",
     supportedUnits: ["g", "piece"],
     unitWeights: { pieceGrams: 130 },
@@ -728,7 +731,7 @@ export const NUTRITION_SCENARIOS: NutritionScenario[] = [
     source: "manual",
     insight: "Steady complex-carb & complete protein morning release.",
     assumptions: "50g dry oats cooked in 200ml unsweetened almond milk + 2 large eggs + 1 tbsp chia.",
-    imageUrl: "/media/foods/oatmeal-berries.webp",
+    imageUrl: "/media/foods/rolled-oats.webp",
     items: [
       { name: "Rolled Oats & Berries", serving: "50g dry", calories: 220, protein_g: 7, carbs_g: 38, fat_g: 4 },
       { name: "2 Boiled Eggs", serving: "100g", calories: 144, protein_g: 12.6, carbs_g: 0.8, fat_g: 10 },
@@ -774,7 +777,7 @@ export const NUTRITION_SCENARIOS: NutritionScenario[] = [
     source: "manual",
     insight: "Calcium- and protein-rich traditional vegetarian morning meal.",
     assumptions: "1 stuffed paratha brushed with 1 tsp ghee + 120g plain curd.",
-    imageUrl: "/media/foods/roti-sabzi.webp",
+    imageUrl: "/media/foods/paratha-plate.webp",
     items: [
       { name: "Paneer Stuffed Paratha", serving: "1 piece (120g)", calories: 380, protein_g: 14, carbs_g: 46, fat_g: 16 },
       { name: "Plain Curd (Dahi)", serving: "120g bowl", calories: 110, protein_g: 6, carbs_g: 8, fat_g: 5 },
@@ -975,7 +978,7 @@ export const NUTRITION_SCENARIOS: NutritionScenario[] = [
     source: "manual",
     insight: "Protein-forward evening recovery meal with colorful micronutrients.",
     assumptions: "180g lean poultry + 200g sautéed mixed vegetables.",
-    imageUrl: "/media/foods/chicken-salad.webp",
+    imageUrl: "/media/foods/grilled-chicken.webp",
     items: [
       { name: "Herb-Grilled Poultry", serving: "180g", calories: 295, protein_g: 42, carbs_g: 0, fat_g: 11 },
       { name: "Roasted Greens & Peppers", serving: "200g", calories: 145, protein_g: 4, carbs_g: 22, fat_g: 5 },
@@ -1063,7 +1066,7 @@ export const NUTRITION_SCENARIOS: NutritionScenario[] = [
     source: "manual",
     insight: "Accessible pre-session carbohydrates ~45 minutes before training.",
     assumptions: "118g banana + 16g unsweetened peanut butter.",
-    imageUrl: "/media/foods/fruit-bowl.webp",
+    imageUrl: "/media/foods/banana.webp",
     items: [
       { name: "Banana & Berries", serving: "130g", calories: 126, protein_g: 2, carbs_g: 28, fat_g: 1 },
       { name: "Natural Peanut Butter", serving: "1 tbsp (16g)", calories: 94, protein_g: 4, carbs_g: 3, fat_g: 8 },
@@ -1085,7 +1088,7 @@ export const NUTRITION_SCENARIOS: NutritionScenario[] = [
     source: "whatsapp_sim",
     insight: "Polyphenol-rich, hydrating snack with 7g natural fiber.",
     assumptions: "182g apple + 100g fresh berries.",
-    imageUrl: "/media/foods/fruit-bowl.webp",
+    imageUrl: "/media/foods/apple.webp",
     items: [
       { name: "Fresh Apple & Berries", serving: "282g", calories: 145, protein_g: 2, carbs_g: 36, fat_g: 1 },
     ],
@@ -1194,7 +1197,7 @@ export const NUTRITION_SCENARIOS: NutritionScenario[] = [
     source: "manual",
     insight: "Lower-carbohydrate meal emphasizing unsaturated fats.",
     assumptions: "150g salmon + 75g avocado + 1 tbsp olive oil dressing.",
-    imageUrl: "/media/foods/salmon-bowl.webp",
+    imageUrl: "/media/foods/salmon-fillet.webp",
     items: [
       { name: "Salmon Fillet", serving: "150g", calories: 280, protein_g: 31, carbs_g: 0, fat_g: 17 },
       { name: "Avocado & Olive Oil Greens", serving: "180g", calories: 330, protein_g: 3, carbs_g: 12, fat_g: 31 },
@@ -1613,6 +1616,114 @@ export const SAMPLE_SCAN_MEALS: SampleScanMeal[] = [
       },
     ],
   },
+  {
+    id: "sample-kanda-poha",
+    title: "Kanda Poha & Roasted Peanuts",
+    subtitle: "Tempered flattened rice with onions, curry leaves, turmeric & peanuts",
+    cuisine: "Indian",
+    imageUrl: "/media/foods/poha-breakfast.webp",
+    mealType: "breakfast",
+    hasAnnotatedRegions: true,
+    note: "Pre-annotated home Indian breakfast fixture. Adjust peanut & oil assumptions below.",
+    items: [
+      {
+        id: "poha-flakes",
+        name: "Cooked Kanda Poha",
+        preparationMethod: "Steamed flattened rice tempered with onion & spices",
+        quantity: 1,
+        unit: "bowl",
+        estimatedWeightG: 200,
+        baseWeightG: 200,
+        baseCalories: 245,
+        baseProteinG: 5.2,
+        baseCarbsG: 46.0,
+        baseFatG: 4.5,
+        baseFiberG: 3.0,
+        addedOilTsp: 0.5,
+        source: "demo_fixture",
+        referenceSource: "Indian Flattened Rice Breakfast Reference",
+        assumptions: "200g home-style onion poha with light tempering.",
+        uncertaintyNote: "Cooking oil during tadka adds ~40 kcal per tsp.",
+        subjectiveConfidenceLabel: "High visual clarity",
+        region: { x: 24, y: 34, w: 58, h: 46 },
+      },
+      {
+        id: "poha-peanuts",
+        name: "Roasted Peanuts Garnish",
+        preparationMethod: "Oil-roasted split peanuts",
+        quantity: 1,
+        unit: "tbsp",
+        estimatedWeightG: 18,
+        baseWeightG: 18,
+        baseCalories: 105,
+        baseProteinG: 4.5,
+        baseCarbsG: 3.1,
+        baseFatG: 8.8,
+        baseFiberG: 1.5,
+        addedOilTsp: 0,
+        source: "demo_fixture",
+        referenceSource: "USDA Peanuts, Roasted",
+        assumptions: "~1 heaped tablespoon roasted peanuts (~18g).",
+        uncertaintyNote: "Peanut quantity is a high-density calorie lever.",
+        subjectiveConfidenceLabel: "Moderate visual clarity",
+        region: { x: 46, y: 44, w: 28, h: 26 },
+      },
+    ],
+  },
+  {
+    id: "sample-breakfast-eggs",
+    title: "Sunny-Side Egg on Avocado Toast",
+    subtitle: "Pan-cooked whole egg layered over mashed avocado & whole-grain toast",
+    cuisine: "International",
+    imageUrl: "/media/foods/eggs-toast.webp",
+    mealType: "breakfast",
+    hasAnnotatedRegions: true,
+    note: "Pre-annotated morning toast fixture. Adjust bread slice or cooking butter/oil assumptions.",
+    items: [
+      {
+        id: "toast-egg",
+        name: "Pan-Cooked Whole Egg",
+        preparationMethod: "Single fried egg cooked sunny-side up",
+        quantity: 1,
+        unit: "egg",
+        estimatedWeightG: 50,
+        baseWeightG: 50,
+        baseCalories: 88,
+        baseProteinG: 6.3,
+        baseCarbsG: 0.5,
+        baseFatG: 6.8,
+        baseFiberG: 0,
+        addedOilTsp: 0.5,
+        source: "demo_fixture",
+        referenceSource: "USDA Whole Egg",
+        assumptions: "1 large egg cooked with ~0.5 tsp butter/oil.",
+        uncertaintyNote: "Cooking fat beneath the white affects lipid total.",
+        subjectiveConfidenceLabel: "High visual clarity",
+        region: { x: 35, y: 24, w: 32, h: 34 },
+      },
+      {
+        id: "toast-avo-bread",
+        name: "Avocado Spread & Whole-Grain Bread",
+        preparationMethod: "Toasted slice topped with mashed avocado",
+        quantity: 1,
+        unit: "slice",
+        estimatedWeightG: 95,
+        baseWeightG: 95,
+        baseCalories: 195,
+        baseProteinG: 5.5,
+        baseCarbsG: 20.5,
+        baseFatG: 10.2,
+        baseFiberG: 6.0,
+        addedOilTsp: 0,
+        source: "demo_fixture",
+        referenceSource: "USDA Whole-Wheat Toast + Avocado",
+        assumptions: "1 thick slice (~45g) + ~50g mashed avocado.",
+        uncertaintyNote: "Bread density and avocado thickness can shift totals by +/- 35 kcal.",
+        subjectiveConfidenceLabel: "High visual clarity",
+        region: { x: 28, y: 46, w: 46, h: 38 },
+      },
+    ],
+  },
 ];
 
 export interface DemoMealEntry {
@@ -1643,34 +1754,58 @@ export interface WeightLogEntry {
 
 export function getImageForMeal(name: string, mealType: string): string {
   const q = name.toLowerCase();
+  if (q.includes("poha")) return "/media/foods/poha-breakfast.webp";
+  if (q.includes("upma")) return "/media/foods/upma-bowl.webp";
+  if (q.includes("dhokla")) return "/media/foods/dhokla-platter.webp";
+  if (q.includes("khichdi")) return "/media/foods/khichdi-bowl.webp";
+  if (q.includes("sprout")) return "/media/foods/sprouts-bowl.webp";
   if (q.includes("dosa")) return "/media/foods/masala-dosa.webp";
   if (q.includes("idli") || q.includes("sambar")) return "/media/foods/idli-sambar.webp";
   if (q.includes("rajma")) return "/media/foods/rajma-chawal.webp";
-  if (q.includes("paneer") || q.includes("palak")) return "/media/foods/paneer-curry.webp";
+  if (q.includes("palak") || q.includes("spinach")) return "/media/foods/spinach-sabzi.webp";
+  if (q.includes("paneer") && q.includes("curry")) return "/media/foods/paneer-curry.webp";
+  if (q.includes("paneer")) return "/media/foods/paneer-cubes.webp";
   if (q.includes("thali")) return "/media/foods/indian-thali.webp";
-  if (q.includes("dal") || q.includes("roti") || q.includes("chilla") || q.includes("rice"))
-    return "/media/foods/dal-rice.webp";
-  if (q.includes("paratha")) return "/media/foods/roti-sabzi.webp";
-  if (q.includes("oat")) return "/media/foods/oatmeal-berries.webp";
+  if (q.includes("paratha")) return "/media/foods/paratha-plate.webp";
+  if (q.includes("curd") || q.includes("dahi")) return "/media/foods/curd-dahi.webp";
+  if (q.includes("moong dal") || q.includes("tadka")) return "/media/foods/moong-dal.webp";
+  if (q.includes("roti") || q.includes("chapati")) return "/media/foods/chapati-roti.webp";
+  if (q.includes("basmati") || q.includes("white rice")) return "/media/foods/basmati-rice.webp";
+  if (q.includes("brown rice")) return "/media/foods/brown-rice.webp";
+  if (q.includes("dal") || q.includes("rice")) return "/media/foods/dal-rice.webp";
+  if (q.includes("oatmeal") && q.includes("berr")) return "/media/foods/oatmeal-berries.webp";
+  if (q.includes("oat")) return "/media/foods/rolled-oats.webp";
+  if (q.includes("egg white")) return "/media/foods/egg-whites.webp";
+  if (q.includes("boiled egg")) return "/media/foods/boiled-eggs.webp";
   if (q.includes("omelette") || q.includes("egg")) return "/media/foods/eggs-toast.webp";
-  if (q.includes("tofu") || q.includes("avocado")) return "/media/foods/avocado-eggs.webp";
-  if (q.includes("salmon")) return "/media/foods/salmon-bowl.webp";
+  if (q.includes("tofu")) return "/media/foods/tofu-cubes.webp";
+  if (q.includes("avocado") && q.includes("toast")) return "/media/foods/avocado-eggs.webp";
+  if (q.includes("avocado")) return "/media/foods/avocado.webp";
+  if (q.includes("salmon") && q.includes("bowl")) return "/media/foods/salmon-bowl.webp";
+  if (q.includes("salmon")) return "/media/foods/salmon-fillet.webp";
+  if (q.includes("chicken") && q.includes("salad")) return "/media/foods/chicken-salad.webp";
   if (q.includes("chicken") || q.includes("turkey") || q.includes("cod"))
-    return "/media/foods/chicken-salad.webp";
+    return "/media/foods/grilled-chicken.webp";
+  if (q.includes("quinoa")) return "/media/foods/cooked-quinoa.webp";
   if (q.includes("pasta")) return "/media/foods/pasta-basil.webp";
   if (q.includes("chickpea")) return "/media/foods/chickpea-bowl.webp";
-  if (q.includes("yogurt")) return "/media/foods/yogurt-berries.webp";
-  if (q.includes("shake") || q.includes("smoothie")) return "/media/foods/smoothie-bowl.webp";
-  if (q.includes("almond") || q.includes("makhana") || q.includes("peanut"))
-    return "/media/foods/almonds-nuts.webp";
-  if (q.includes("apple") || q.includes("fruit") || q.includes("berr") || q.includes("banana"))
-    return "/media/foods/fruit-bowl.webp";
+  if (q.includes("yogurt")) return "/media/foods/greek-yogurt.webp";
+  if (q.includes("whey") || q.includes("protein")) return "/media/foods/whey-protein.webp";
+  if (q.includes("smoothie") || q.includes("shake")) return "/media/foods/smoothie-bowl.webp";
+  if (q.includes("peanut butter")) return "/media/foods/peanut-butter.webp";
+  if (q.includes("almond") || q.includes("makhana")) return "/media/foods/almonds-nuts.webp";
+  if (q.includes("apple")) return "/media/foods/apple.webp";
+  if (q.includes("banana")) return "/media/foods/banana.webp";
+  if (q.includes("blueberr")) return "/media/foods/blueberries.webp";
+  if (q.includes("fruit") || q.includes("berr")) return "/media/foods/fruit-bowl.webp";
+  if (q.includes("broccoli")) return "/media/foods/broccoli.webp";
+  if (q.includes("sweet potato")) return "/media/foods/sweet-potato.webp";
+  if (q.includes("coffee")) return "/media/foods/black-coffee.webp";
   if (q.includes("water") || q.includes("tea") || q.includes("electrolyte"))
     return "/media/foods/green-tea.webp";
-  if (q.includes("coffee")) return "/media/foods/black-coffee.webp";
-  if (mealType === "breakfast") return "/media/foods/oatmeal-berries.webp";
+  if (mealType === "breakfast") return "/media/foods/rolled-oats.webp";
   if (mealType === "dinner") return "/media/foods/veggie-bowl.webp";
-  if (mealType === "snack") return "/media/foods/yogurt-berries.webp";
+  if (mealType === "snack") return "/media/foods/greek-yogurt.webp";
   return "/media/foods/dal-rice.webp";
 }
 

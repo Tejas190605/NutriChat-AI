@@ -43,51 +43,51 @@ const PRESETS: Array<{
   oilTsp: number;
   items: Array<{ baseId: string; grams: number }>;
 }> = [
-  {
-    id: "preset-1-vs-2-roti",
-    label: "Dal + 2 Chapatis",
-    desc: "Compare 1 vs 2 chapatis by sliding chapati weight",
-    oilTsp: 1,
-    items: [
-      { baseId: "BASE-13", grams: 200 },
-      { baseId: "BASE-12", grams: 80 },
-      { baseId: "BASE-24", grams: 120 },
-    ],
-  },
-  {
-    id: "preset-paneer-plate",
-    label: "Paneer + Rice Plate",
-    desc: "High-protein vegetarian Indian plate",
-    oilTsp: 1.5,
-    items: [
-      { baseId: "BASE-06", grams: 120 },
-      { baseId: "BASE-10", grams: 160 },
-      { baseId: "BASE-12", grams: 40 },
-    ],
-  },
-  {
-    id: "preset-breakfast-oats",
-    label: "Oats, Berries & 2 Eggs",
-    desc: "Balanced protein & fiber morning bowl",
-    oilTsp: 0,
-    items: [
-      { baseId: "BASE-01", grams: 50 },
-      { baseId: "BASE-19", grams: 80 },
-      { baseId: "BASE-02", grams: 100 },
-    ],
-  },
-  {
-    id: "preset-salmon-quinoa",
-    label: "Salmon & Quinoa Bowl",
-    desc: "Omega-3 protein & whole-grain base",
-    oilTsp: 0.5,
-    items: [
-      { baseId: "BASE-05", grams: 150 },
-      { baseId: "BASE-09", grams: 185 },
-      { baseId: "BASE-23", grams: 150 },
-    ],
-  },
-];
+    {
+      id: "preset-1-vs-2-roti",
+      label: "Dal + 2 Chapatis",
+      desc: "Compare 1 vs 2 chapatis by sliding chapati weight",
+      oilTsp: 1,
+      items: [
+        { baseId: "BASE-13", grams: 200 },
+        { baseId: "BASE-12", grams: 80 },
+        { baseId: "BASE-24", grams: 120 },
+      ],
+    },
+    {
+      id: "preset-paneer-plate",
+      label: "Paneer + Rice Plate",
+      desc: "High-protein vegetarian Indian plate",
+      oilTsp: 1.5,
+      items: [
+        { baseId: "BASE-06", grams: 120 },
+        { baseId: "BASE-10", grams: 160 },
+        { baseId: "BASE-12", grams: 40 },
+      ],
+    },
+    {
+      id: "preset-breakfast-oats",
+      label: "Oats, Berries & 2 Eggs",
+      desc: "Balanced protein & fiber morning bowl",
+      oilTsp: 0,
+      items: [
+        { baseId: "BASE-01", grams: 50 },
+        { baseId: "BASE-19", grams: 80 },
+        { baseId: "BASE-02", grams: 100 },
+      ],
+    },
+    {
+      id: "preset-salmon-quinoa",
+      label: "Salmon & Quinoa Bowl",
+      desc: "Omega-3 protein & whole-grain base",
+      oilTsp: 0.5,
+      items: [
+        { baseId: "BASE-05", grams: 150 },
+        { baseId: "BASE-09", grams: 185 },
+        { baseId: "BASE-23", grams: 150 },
+      ],
+    },
+  ];
 
 function makeInitialPlate(): LabPlateItem[] {
   const dal = BASE_FOOD_RECORDS.find((b) => b.id === "BASE-13")!;
@@ -366,74 +366,138 @@ export const PortionLab: React.FC = () => {
           </div>
         </div>
 
-        {/* Center/Right: Interactive Visual Plate & Breakdown */}
+        {/* Center/Right: Interactive Schematic Visual Plate & Breakdown */}
         <div className="lg:col-span-8 space-y-5">
-          {/* Totals Summary */}
-          <div className="editorial-card p-5 space-y-4">
+          {/* Interactive Schematic Ceramic Plate Canvas */}
+          <div className="rounded-3xl bg-[#0F211B] text-[#FAF9F5] border border-[#1E3B30] p-6 space-y-5 shadow-elevated">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-2xl font-semibold text-foreground">
-                  Visual Plate Totals
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AD18B]">
+                  Schematic Plate Composition
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-normal text-white mt-0.5">
+                  <AnimatedCounter value={totals.calories} suffix=" kcal" />{" "}
+                  <span className="text-sm font-mono text-white/60">
+                    ({totals.grams}g + {cookingOilTsp} tsp oil)
+                  </span>
                 </h2>
-                <p className="text-xs text-muted-foreground tabular-nums">
-                  {plate.length} ingredients · {totals.grams}g food + {cookingOilTsp} tsp assumed oil
-                </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline" size="sm" onClick={handleCopySummary} className="gap-1.5">
-                  {copied ? <Check className="h-3.5 w-3.5 text-primary" /> : <Copy className="h-3.5 w-3.5" />}
+                <Button variant="outline" size="sm" onClick={handleCopySummary} className="gap-1.5 rounded-full !bg-white/10 !border-white/25 !text-white hover:!bg-white/20">
+                  {copied ? <Check className="h-3.5 w-3.5 text-[#9AD18B]" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? "Copied" : "Copy"}
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExportJson} className="gap-1.5">
+                <Button variant="outline" size="sm" onClick={handleExportJson} className="gap-1.5 rounded-full !bg-white/10 !border-white/25 !text-white hover:!bg-white/20">
                   <Download className="h-3.5 w-3.5" /> Export
                 </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Energy</p>
-                <p className="font-display text-2xl font-semibold text-tangerine dark:text-tangerine-soft">
-                  <AnimatedCounter value={totals.calories} suffix=" kcal" />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              {/* Interactive Ceramic Plate Schematic */}
+              <div className="md:col-span-5 flex flex-col items-center">
+                <svg
+                  viewBox="0 0 220 220"
+                  className="w-52 h-52"
+                  role="img"
+                  aria-label="Schematic visual plate proportional to caloric contribution"
+                >
+                  <circle cx="110" cy="110" r="102" fill="#162C24" stroke="rgba(250,249,245,0.22)" strokeWidth="1.5" />
+                  <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(154,209,139,0.22)" strokeDasharray="3 5" strokeWidth="1" />
+                  {itemBreakdowns.slice(0, 6).map((item, idx) => {
+                    const count = Math.min(6, Math.max(1, itemBreakdowns.length));
+                    const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+                    const dist = count === 1 ? 0 : 48;
+                    const cx = 110 + Math.cos(angle) * dist;
+                    const cy = 110 + Math.sin(angle) * dist;
+                    const pct = totals.calories > 0 ? item.calories / totals.calories : 0.2;
+                    const r = Math.max(16, Math.min(40, 14 + pct * 44));
+                    const palette = ["#F49A55", "#9AD18B", "#F2E6A5", "#B9AFE7", "#7BC4D4", "#E68A6B"];
+                    const color = palette[idx % palette.length];
+                    return (
+                      <g key={item.uid}>
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={r}
+                          fill={color}
+                          fillOpacity="0.22"
+                          stroke={color}
+                          strokeWidth="2"
+                        />
+                        <text
+                          x={cx}
+                          y={cy - 1}
+                          textAnchor="middle"
+                          fill="#FAF9F5"
+                          fontSize="10"
+                          fontWeight="700"
+                        >
+                          {item.calories}
+                        </text>
+                        <text
+                          x={cx}
+                          y={cy + 9}
+                          textAnchor="middle"
+                          fill="rgba(250,249,245,0.75)"
+                          fontSize="7.5"
+                        >
+                          {item.food.name.split(" ")[0].slice(0, 9)}
+                        </text>
+                      </g>
+                    );
+                  })}
+                  {cookingOilTsp > 0 && (
+                    <circle cx="182" cy="182" r={8 + cookingOilTsp * 2.5} fill="#F49A55" fillOpacity="0.32" stroke="#F49A55" strokeWidth="1.5" />
+                  )}
+                </svg>
+                <p className="text-[10px] text-white/55 text-center max-w-[220px] mt-1">
+                  Schematic proportion illustration — bowls scale by estimated kcal share, not exact physical volume.
                 </p>
               </div>
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Protein</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.protein} decimals={1} suffix="g" />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Carbs</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.carbs} decimals={1} suffix="g" />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3">
-                <p className="text-[11px] text-muted-foreground">Fat</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.fat} decimals={1} suffix="g" />
-                </p>
-              </div>
-              <div className="rounded-xl bg-secondary/75 p-3 col-span-2 sm:col-span-1">
-                <p className="text-[11px] text-muted-foreground">Fiber</p>
-                <p className="font-display text-xl font-semibold text-foreground">
-                  <AnimatedCounter value={totals.fiber} decimals={1} suffix="g" />
-                </p>
-              </div>
-            </div>
 
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-[11px] text-muted-foreground tabular-nums">
-                <span>Calorie energy ratio</span>
-                <span>
-                  P {share.proteinPct}% · C {share.carbsPct}% · F {share.fatPct}%
-                </span>
-              </div>
-              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-secondary">
-                <div style={{ width: `${share.proteinPct}%`, backgroundColor: "var(--nutrient-protein)" }} />
-                <div style={{ width: `${share.carbsPct}%`, backgroundColor: "var(--nutrient-carbs)" }} />
-                <div style={{ width: `${share.fatPct}%`, backgroundColor: "var(--nutrient-fat)" }} />
+              {/* Right Live Totals & Macro Ratio */}
+              <div className="md:col-span-7 space-y-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center font-mono">
+                  <div className="rounded-xl bg-black/25 p-3">
+                    <p className="text-[10px] text-[#9AD18B]">PROTEIN</p>
+                    <p className="text-lg font-semibold text-white mt-0.5">
+                      <AnimatedCounter value={totals.protein} decimals={1} suffix="g" />
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-black/25 p-3">
+                    <p className="text-[10px] text-[#F2E6A5]">CARBS</p>
+                    <p className="text-lg font-semibold text-white mt-0.5">
+                      <AnimatedCounter value={totals.carbs} decimals={1} suffix="g" />
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-black/25 p-3">
+                    <p className="text-[10px] text-[#B9AFE7]">FAT</p>
+                    <p className="text-lg font-semibold text-white mt-0.5">
+                      <AnimatedCounter value={totals.fat} decimals={1} suffix="g" />
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-black/25 p-3">
+                    <p className="text-[10px] text-[#7BC4D4]">FIBER</p>
+                    <p className="text-lg font-semibold text-white mt-0.5">
+                      <AnimatedCounter value={totals.fiber} decimals={1} suffix="g" />
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="flex justify-between font-mono text-[11px] text-white/70 tabular-nums">
+                    <span>Macro energy distribution</span>
+                    <span>
+                      P {share.proteinPct}% · C {share.carbsPct}% · F {share.fatPct}%
+                    </span>
+                  </div>
+                  <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div style={{ width: `${share.proteinPct}%`, backgroundColor: "#9AD18B" }} />
+                    <div style={{ width: `${share.carbsPct}%`, backgroundColor: "#F2E6A5" }} />
+                    <div style={{ width: `${share.fatPct}%`, backgroundColor: "#B9AFE7" }} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

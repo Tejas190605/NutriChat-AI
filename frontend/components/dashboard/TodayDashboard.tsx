@@ -8,6 +8,7 @@ import {
   Compass,
   Droplets,
   FlaskConical,
+  GitCompare,
   Minus,
   Plus,
   RotateCcw,
@@ -17,15 +18,11 @@ import {
 import { useNutritionState } from "@/contexts/NutritionStateContext";
 import { useNotification } from "@/contexts/NotificationContext";
 import { NutritionRing } from "@/components/ui/NutritionRing";
-import { MacroBar } from "@/components/ui/MacroProgress";
 import { FoodImage } from "@/components/ui/FoodImage";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { DemoDisclosure } from "@/components/ui/DemoDisclosure";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
-import { FadeIn } from "@/components/motion/MotionPrimitives";
 import { DemoMealEntry, getImageForMeal } from "@/lib/demo-nutrition-data";
 import { clsx } from "clsx";
 
@@ -37,14 +34,14 @@ const MEAL_SLOTS: Array<{ key: DemoMealEntry["meal_type"]; label: string }> = [
 ];
 
 const TOUR_STEPS = [
-  { title: "1. Explore Today's Nutrition", desc: "Review your daily calorie arc, macro bars, and meals grouped by slot.", href: "/dashboard?demo=1" },
-  { title: "2. Analyze a Sample Meal", desc: "Open the Meal Scanner and inspect a pre-annotated Indian Thali or Masala Dosa.", href: "/scan" },
-  { title: "3. Adjust Portions & Oil", desc: "Slide gram weights or cooking oil assumptions and watch totals update live.", href: "/scan" },
+  { title: "1. Explore Today's Orbit", desc: "Inspect your layered calorie & macro orbit, hydration gauge, and today's plates.", href: "/dashboard?demo=1" },
+  { title: "2. Analyze a Sample Meal", desc: "Open the Optical Meal Scanner and inspect a pre-annotated Thali, Dosa, Poha, or Salmon Bowl.", href: "/scan" },
+  { title: "3. Adjust Portions & Oil", desc: "Slide gram weights or cooking oil teaspoons and watch nutrition totals shift live.", href: "/scan" },
   { title: "4. Save to Diary", desc: "Confirm your reviewed meal to update Today, Diary, and Analytics simultaneously.", href: "/diary" },
-  { title: "5. Explore Portion Lab", desc: "Assemble custom combinations of chapatis, rice, paneer, and vegetables.", href: "/meal-lab" },
-  { title: "6. Inspect 12+ Analytics Charts", desc: "Switch 7d, 14d, and 30d filters across trends, heatmaps, and breakdowns.", href: "/analytics" },
-  { title: "7. Compare Meals or Days", desc: "Compare two dishes per serving or per 100g with neutral trade-offs.", href: "/compare" },
-  { title: "8. Try WhatsApp Simulator", desc: "Step through the 7-stage conversational meal logging thread.", href: "/whatsapp" },
+  { title: "5. Assemble in Portion Lab", desc: "Visually compose ingredients across chapatis, rice, paneer, eggs, and vegetables.", href: "/meal-lab" },
+  { title: "6. Explore 12+ Analytics Charts", desc: "Switch 7d, 14d, and 30d filters across intake curves, consistency heatmaps, and tables.", href: "/analytics" },
+  { title: "7. Compare Plates or Days", desc: "Compare two dishes per serving or per 100g with neutral nutritional trade-offs.", href: "/compare" },
+  { title: "8. Try WhatsApp Simulator", desc: "Step through the interactive 7-stage conversational meal logging phone thread.", href: "/whatsapp" },
 ];
 
 export const TodayDashboard: React.FC = () => {
@@ -70,6 +67,7 @@ export const TodayDashboard: React.FC = () => {
   } = useNutritionState();
   const { addToast } = useNotification();
 
+  const [focusMetric, setFocusMetric] = useState<"calories" | "protein" | "carbs" | "fat">("calories");
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [addModalSlot, setAddModalSlot] = useState<DemoMealEntry["meal_type"] | null>(null);
@@ -102,21 +100,46 @@ export const TodayDashboard: React.FC = () => {
 
   const dailyInsight = useMemo(() => {
     if (dayMeals.length === 0) {
-      return "No meals logged for this date yet. Scan a meal photo or use Quick Log to start building today's summary.";
+      return "No meals logged for this date yet. Snap a photo in Scanner or tap + Add in any meal slot below.";
     }
     const protGap = Math.round(activeProfile.proteinTarget - totals.protein);
     const calDiff = activeProfile.calorieTarget - totals.calories;
     if (protGap > 20) {
-      return `Logged ${totals.protein}g protein across ${dayMeals.length} meals so far — roughly ${protGap}g below your ${activeProfile.proteinTarget}g target.`;
+      return `Logged ${totals.protein}g protein across ${dayMeals.length} meals so far — ~${protGap}g room toward your ${activeProfile.proteinTarget}g target.`;
     }
     if (Math.abs(calDiff) <= 180) {
-      return `Today's logged energy (${totals.calories.toLocaleString()} kcal) sits closely around your ${activeProfile.calorieTarget.toLocaleString()} kcal target with ${totals.protein}g protein.`;
+      return `Today's logged intake (${totals.calories.toLocaleString()} kcal) aligns closely with your ${activeProfile.calorieTarget.toLocaleString()} kcal target.`;
     }
     if (calDiff < -180) {
-      return `Today's logged intake is ${Math.abs(calDiff)} kcal above your ${activeProfile.calorieTarget.toLocaleString()} kcal target — driven by ${dayMeals[0]?.meal_name || "recent meals"}.`;
+      return `Logged energy sits ${Math.abs(calDiff)} kcal above your ${activeProfile.calorieTarget.toLocaleString()} kcal target (${dayMeals[0]?.meal_name || "recent entries"}).`;
     }
-    return `You have logged ${totals.calories.toLocaleString()} kcal (${dayMeals.length} entries) with ${totals.fiber}g fiber today.`;
+    return `Logged ${totals.calories.toLocaleString()} kcal across ${dayMeals.length} entries with ${totals.fiber}g fiber today.`;
   }, [dayMeals, activeProfile, totals]);
+
+  const orbitReadout = useMemo(() => {
+    if (focusMetric === "protein") {
+      return {
+        label: "Protein Logged",
+        value: `${Math.round(totals.protein)}g`,
+        sub: `of ${activeProfile.proteinTarget}g target`,
+      };
+    }
+    if (focusMetric === "carbs") {
+      return {
+        label: "Carbohydrates",
+        value: `${Math.round(totals.carbs)}g`,
+        sub: `of ${activeProfile.carbsTarget}g target`,
+      };
+    }
+    if (focusMetric === "fat") {
+      return {
+        label: "Dietary Fats",
+        value: `${Math.round(totals.fat)}g`,
+        sub: `of ${activeProfile.fatTarget}g target`,
+      };
+    }
+    return { label: undefined, value: undefined, sub: undefined };
+  }, [focusMetric, totals, activeProfile]);
 
   const handleQuickSlotAdd = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,356 +161,424 @@ export const TodayDashboard: React.FC = () => {
     addToast({
       type: "success",
       title: "Meal logged",
-      description: `Added ${newName.trim()} to ${addModalSlot}.`,
+      description: `${newName.trim()} added to ${addModalSlot} (${selectedDate}).`,
     });
     setAddModalSlot(null);
     setNewName("");
   };
 
-  const maxWeeklyBar = Math.max(
-    activeProfile.calorieTarget * 1.1,
-    ...weeklyBars.map((b) => b.calories),
-    100
-  );
+  const maxWeeklyCal = Math.max(activeProfile.calorieTarget, ...weeklyBars.map((b) => b.calories), 1);
 
   return (
-    <div className="space-y-6">
-      {/* Header & Controls */}
-      <FadeIn>
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <DemoDisclosure
-                variant={isDemoMode ? "demo" : "insights"}
-                text={
-                  backendSynced
-                    ? "Live account synced · estimates only"
-                    : "Guest Demo Workspace · 30-day synthetic history · estimates only"
-                }
-              />
-            </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-foreground">
-              Today, {preferences.displayName}
-            </h1>
-            <p className="text-xs text-muted-foreground">
-              Active target: <strong className="text-foreground">{activeProfile.goalLabel}</strong>
-            </p>
+    <div className="space-y-8">
+      {/* Greeting Header & Controls */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <DemoDisclosure variant={isDemoMode ? "demo" : backendSynced ? "insights" : "demo"} />
+            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+              {selectedDate} · {activeProfile.goalLabel}
+            </span>
           </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-foreground tracking-tight">
+            Today, {preferences.displayName || "Guest Demo"}
+          </h1>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {isDemoMode && (
-              <select
-                aria-label="Choose synthetic profile"
-                value={selectedProfileId}
-                onChange={(e) => setSelectedProfileId(e.target.value)}
-                className="h-9 max-w-full rounded-xl border border-input bg-card px-3 text-xs font-medium text-foreground"
-              >
-                {profiles.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            )}
-
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
+          {isDemoMode && (
             <select
-              aria-label="Choose diary day"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="sm:hidden h-9 rounded-xl border border-input bg-card px-3 text-xs font-medium text-foreground tabular-nums"
+              aria-label="Switch demo profile"
+              value={selectedProfileId}
+              onChange={(e) => setSelectedProfileId(e.target.value)}
+              className="h-9 max-w-[205px] rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground focus:border-ring focus:outline-none cursor-pointer"
             >
-              {availableDays.slice(0, 30).map((d) => (
-                <option key={d} value={d}>
-                  {d}
+              {profiles.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
                 </option>
               ))}
             </select>
-
-            <Link href="/scan">
-              <Button size="sm" className="gap-1.5">
-                <Camera className="h-4 w-4" /> Scan Meal
-              </Button>
-            </Link>
-
+          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setTourOpen(true)}
+            className="gap-1.5 rounded-full whitespace-nowrap"
+          >
+            <Compass className="h-3.5 w-3.5" /> 60s Tour
+          </Button>
+          {isDemoMode && (
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
-              onClick={() => setTourOpen(true)}
-              className="gap-1.5"
+              onClick={() => setResetConfirmOpen(true)}
+              className="gap-1.5 rounded-full text-muted-foreground whitespace-nowrap"
             >
-              <Compass className="h-3.5 w-3.5" /> {tourCompleted ? "Tour" : "60s Product Tour"}
+              <RotateCcw className="h-3.5 w-3.5" /> Reset
             </Button>
-
-            {isDemoMode && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setResetConfirmOpen(true)}
-                className="gap-1.5"
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset Demo
-              </Button>
-            )}
-          </div>
-        </div>
-      </FadeIn>
-
-      {/* Hero Nutrition Summary Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-8 editorial-card p-6 flex flex-col sm:flex-row items-center gap-7">
-          <div className="shrink-0">
-            <NutritionRing consumed={totals.calories} target={activeProfile.calorieTarget} />
-          </div>
-
-          <div className="flex-1 w-full space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl font-semibold text-foreground">
-                Macronutrient Balance
-              </h2>
-              <Link href="/goals" className="text-xs font-semibold text-primary hover:underline">
-                Adjust targets
-              </Link>
-            </div>
-
-            <div className="space-y-3">
-              <MacroBar
-                label="Protein"
-                current={totals.protein}
-                target={activeProfile.proteinTarget}
-                colorVar="var(--nutrient-protein)"
-              />
-              <MacroBar
-                label="Carbohydrates"
-                current={totals.carbs}
-                target={activeProfile.carbsTarget}
-                colorVar="var(--nutrient-carbs)"
-              />
-              <MacroBar
-                label="Dietary Fat"
-                current={totals.fat}
-                target={activeProfile.fatTarget}
-                colorVar="var(--nutrient-fat)"
-              />
-              <MacroBar
-                label="Dietary Fiber"
-                current={totals.fiber}
-                target={activeProfile.fiberTarget}
-                colorVar="var(--nutrient-fiber)"
-                sublabel="estimated"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Hydration + Daily Insight Column */}
-        <div className="lg:col-span-4 flex flex-col gap-5">
-          <div className="editorial-card p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Droplets className="h-4 w-4" style={{ color: "var(--nutrient-hydration)" }} />
-                <h3 className="text-sm font-semibold text-foreground">Hydration</h3>
-              </div>
-              <span className="text-xs font-semibold tabular-nums text-foreground">
-                {hydrationMl} / {activeProfile.hydrationTargetMl} ml
-              </span>
-            </div>
-            <div className="h-2 w-full rounded-full bg-secondary overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{
-                  width: `${Math.min(100, Math.round((hydrationMl / activeProfile.hydrationTargetMl) * 100))}%`,
-                  backgroundColor: "var(--nutrient-hydration)",
-                }}
-              />
-            </div>
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setHydrationMl(hydrationMl - 250)}
-                aria-label="Subtract 250 ml water"
-              >
-                <Minus className="h-3.5 w-3.5" />
-              </Button>
-              <span className="text-[11px] text-muted-foreground">250 ml glass increments</span>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setHydrationMl(hydrationMl + 250)}
-                className="gap-1"
-              >
-                <Plus className="h-3.5 w-3.5" /> 250ml
-              </Button>
-            </div>
-          </div>
-
-          <div className="editorial-card p-5 flex-1 flex flex-col justify-between space-y-3 bg-sage-soft/40 dark:bg-forest-800">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-                <Sparkles className="h-3.5 w-3.5" /> Daily Observation
-              </div>
-              <p className="text-xs leading-relaxed text-foreground">{dailyInsight}</p>
-            </div>
-            <div className="flex items-center justify-between pt-2 border-t border-border/70">
-              <Link href="/coach" className="text-xs font-semibold text-primary hover:underline">
-                Ask NutriChat →
-              </Link>
-              <Link href="/meal-lab" className="text-xs font-semibold text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
-                <FlaskConical className="h-3.5 w-3.5" /> Portion Lab
-              </Link>
-            </div>
-          </div>
+          )}
+          <Link href="/scan">
+            <Button
+              size="sm"
+              className="gap-1.5 rounded-full bg-[#D96B27] hover:bg-[#c35d1e] text-white whitespace-nowrap"
+            >
+              <Camera className="h-3.5 w-3.5" /> Scan Meal
+            </Button>
+          </Link>
         </div>
       </div>
 
-      {/* Meal Sections: Breakfast, Lunch, Snacks, Dinner */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-display text-2xl font-semibold text-foreground">
-              Meals for {selectedDate}
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              {dayMeals.length} entries logged · Click any meal to inspect or scale portions
-            </p>
-          </div>
-          <Link href="/diary">
-            <Button variant="outline" size="sm" className="gap-1">
-              Full Diary <ChevronRight className="h-3.5 w-3.5" />
-            </Button>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {MEAL_SLOTS.map((slot) => {
-            const slotMeals = dayMeals.filter((m) => m.meal_type === slot.key);
-            return (
-              <div key={slot.key} className="editorial-card p-4 space-y-3">
-                <div className="flex items-center justify-between border-b border-border pb-2.5">
-                  <h3 className="text-sm font-semibold text-foreground">{slot.label}</h3>
-                  <button
-                    type="button"
-                    onClick={() => setAddModalSlot(slot.key)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline cursor-pointer"
-                  >
-                    <Plus className="h-3.5 w-3.5" /> Add
-                  </button>
-                </div>
-
-                {slotMeals.length === 0 ? (
-                  <div className="py-5 text-center text-xs text-muted-foreground space-y-2">
-                    <Utensils className="h-5 w-5 mx-auto opacity-50" />
-                    <p>No {slot.label.toLowerCase()} logged for this day.</p>
-                  </div>
-                ) : (
-                  <div className="space-y-2.5">
-                    {slotMeals.map((meal) => (
-                      <Link
-                        key={meal.id}
-                        href={`/meals/${encodeURIComponent(meal.id)}`}
-                        className="group flex items-center gap-3 rounded-xl border border-border/80 bg-background/60 p-2.5 hover:bg-secondary/70 transition-colors"
-                      >
-                        <FoodImage
-                          src={meal.imageUrl || getImageForMeal(meal.meal_name, meal.meal_type)}
-                          alt={meal.meal_name}
-                          className="h-14 w-14 rounded-xl shrink-0"
-                          sizes="64px"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-foreground truncate">
-                            {meal.meal_name}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground tabular-nums mt-0.5">
-                            P {meal.protein}g · C {meal.carbs}g · F {meal.fat}g
-                          </p>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <p className="text-sm font-bold text-foreground tabular-nums">
-                            {meal.calories}
-                          </p>
-                          <p className="text-[10px] text-muted-foreground">kcal</p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Calm 7-Day Energy Overview */}
-      <section className="editorial-card p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-display text-xl font-semibold text-foreground">
-              7-Day Intake Snapshot
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Daily logged estimates relative to your {activeProfile.calorieTarget.toLocaleString()}{" "}
-              kcal target
-            </p>
-          </div>
-          <Link href="/analytics">
-            <Button variant="outline" size="sm" className="gap-1.5">
-              Open 12+ Analytics Charts <ChevronRight className="h-3.5 w-3.5" />
-            </Button>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-7 gap-2 items-end h-36 pt-4">
-          {weeklyBars.map((b) => {
-            const heightPct = Math.max(8, Math.round((b.calories / maxWeeklyBar) * 100));
-            const isSelected = b.dayKey === selectedDate;
-            return (
-              <button
-                key={b.dayKey}
-                type="button"
-                onClick={() => setSelectedDate(b.dayKey)}
-                className="flex flex-col items-center gap-1.5 h-full justify-end group cursor-pointer"
-                aria-label={`Select ${b.dayKey}: ${b.calories} kcal`}
-              >
-                <span className="text-[10px] font-semibold tabular-nums text-muted-foreground group-hover:text-foreground">
-                  {b.calories}
-                </span>
-                <div className="w-full max-w-[44px] flex-1 flex items-end justify-center">
-                  <div
-                    className={clsx(
-                      "w-full rounded-t-xl transition-all duration-300",
-                      isSelected
-                        ? "bg-primary"
-                        : "bg-sage/75 dark:bg-forest-700 group-hover:bg-primary/75"
-                    )}
-                    style={{ height: `${heightPct}%` }}
-                  />
-                </div>
-                <span
+      {/* BAND 1: OBSIDIAN BOTANICAL ORBIT CANVAS */}
+      <section
+        aria-label="Daily Nutrition Orbit"
+        className="rounded-[28px] bg-[#0F211B] text-[#FAF9F5] border border-[#1E3B30] p-6 sm:p-8 shadow-elevated"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Interactive Segmented Orbit */}
+          <div className="lg:col-span-5 flex flex-col items-center gap-4">
+            <NutritionRing
+              consumed={totals.calories}
+              target={activeProfile.calorieTarget}
+              proteinPct={totals.protein / Math.max(1, activeProfile.proteinTarget)}
+              carbsPct={totals.carbs / Math.max(1, activeProfile.carbsTarget)}
+              fatPct={totals.fat / Math.max(1, activeProfile.fatTarget)}
+              size={224}
+              darkSurface
+              activeMetric={focusMetric}
+              activeLabel={orbitReadout.label}
+              activeValue={orbitReadout.value}
+              activeSub={orbitReadout.sub}
+            />
+            <div className="inline-flex rounded-full bg-white/10 p-1 gap-1">
+              {(["calories", "protein", "carbs", "fat"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setFocusMetric(m)}
                   className={clsx(
-                    "text-[11px] tabular-nums",
-                    isSelected ? "font-bold text-primary" : "text-muted-foreground"
+                    "rounded-full px-3 py-1 text-[11px] font-medium capitalize transition-colors cursor-pointer",
+                    focusMetric === m
+                      ? "bg-[#FAF9F5] text-[#0F211B] font-semibold"
+                      : "text-white/75 hover:text-white"
                   )}
                 >
-                  {b.label}
+                  {m}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Narrative + Macro Tracks + Hydration */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AD18B]">
+                Daily Synthesis · {dayMeals.length} Meals Logged
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-normal text-white mt-1.5 leading-snug">
+                {dailyInsight}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-2 border-t border-white/12">
+              {[
+                {
+                  label: "Protein",
+                  val: totals.protein,
+                  target: activeProfile.proteinTarget,
+                  color: "#9AD18B",
+                },
+                {
+                  label: "Carbohydrates",
+                  val: totals.carbs,
+                  target: activeProfile.carbsTarget,
+                  color: "#F2E6A5",
+                },
+                {
+                  label: "Fat",
+                  val: totals.fat,
+                  target: activeProfile.fatTarget,
+                  color: "#B9AFE7",
+                },
+                {
+                  label: "Dietary Fiber",
+                  val: totals.fiber,
+                  target: activeProfile.fiberTarget,
+                  color: "#7BC4D4",
+                },
+              ].map((m) => {
+                const pct = Math.min(100, Math.round((m.val / Math.max(1, m.target)) * 100));
+                return (
+                  <div key={m.label} className="space-y-1.5">
+                    <div className="flex items-baseline justify-between text-xs">
+                      <span className="text-white/75 font-medium">{m.label}</span>
+                      <span className="font-mono tabular-nums text-white">
+                        {m.val} <span className="text-white/50">/ {m.target}g</span>
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{ width: `${pct}%`, backgroundColor: m.color }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Integrated Hydration Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/12">
+              <div className="flex items-center gap-2.5">
+                <Droplets className="h-4 w-4 text-[#7BC4D4]" />
+                <span className="text-xs text-white/80">Hydration</span>
+                <strong className="font-mono text-sm tabular-nums text-white">
+                  {hydrationMl.toLocaleString()}
+                </strong>
+                <span className="font-mono text-xs text-white/50">
+                  / {activeProfile.hydrationTargetMl.toLocaleString()} ml
                 </span>
-              </button>
-            );
-          })}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHydrationMl(Math.max(0, hydrationMl - 250))}
+                  aria-label="Subtract 250ml hydration"
+                  className="h-8 w-8 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 cursor-pointer"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHydrationMl(hydrationMl + 250)}
+                  aria-label="Add 250ml hydration"
+                  className="h-8 rounded-full bg-[#7BC4D4] text-[#0F211B] px-3.5 text-xs font-semibold flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" /> 250 ml
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Quick Slot Add Dialog */}
+      {/* Collapsible Guided Tour Prompt */}
+      {!tourCompleted && (
+        <div className="rounded-2xl border border-border bg-secondary/50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs">
+            <Sparkles className="h-4 w-4 text-[#D96B27]" />
+            <span>
+              <strong className="text-foreground">60-Second Guided Tour:</strong>{" "}
+              <span className="text-muted-foreground">
+                Inspect sample plates, scale roti &amp; oil grams live, and watch charts react.
+              </span>
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button size="sm" variant="outline" onClick={() => setTourOpen(true)} className="rounded-full">
+              Start Tour
+            </Button>
+            <button
+              type="button"
+              onClick={() => setTourCompleted(true)}
+              className="text-xs text-muted-foreground hover:text-foreground px-2 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* BAND 2: ASYMMETRIC JOURNAL & 7-DAY RHYTHM */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left: Editorial Meal Journal Timeline */}
+        <section className="lg:col-span-7 space-y-5">
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <h2 className="font-display text-2xl font-normal text-foreground">
+              Today&apos;s Plate Log
+            </h2>
+            <Link href="/diary" className="text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+              Open Full Diary <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="space-y-6">
+            {MEAL_SLOTS.map((slot) => {
+              const slotMeals = dayMeals.filter((m) => m.meal_type === slot.key);
+              return (
+                <div key={slot.key} className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                      {slot.label}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setAddModalSlot(slot.key)}
+                      className="text-xs font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" /> Add
+                    </button>
+                  </div>
+
+                  {slotMeals.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-border px-4 py-3 text-xs text-muted-foreground flex items-center justify-between">
+                      <span>No {slot.label.toLowerCase()} recorded for {selectedDate}</span>
+                      <Link href="/scan" className="font-semibold text-foreground hover:underline">
+                        Scan Plate &rarr;
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-border bg-card divide-y divide-border/70 overflow-hidden">
+                      {slotMeals.map((meal) => (
+                        <Link
+                          key={meal.id}
+                          href={`/meals/${encodeURIComponent(meal.id)}`}
+                          className="flex items-center gap-4 p-3.5 hover:bg-secondary/45 transition-colors group"
+                        >
+                          <FoodImage
+                            src={meal.imageUrl || getImageForMeal(meal.meal_name, meal.meal_type)}
+                            alt={meal.meal_name}
+                            className="h-14 w-18 shrink-0 rounded-xl aspect-[4/3]"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                              {meal.meal_name}
+                            </p>
+                            <p className="font-mono text-[11px] text-muted-foreground tabular-nums mt-0.5">
+                              P {meal.protein}g · C {meal.carbs}g · F {meal.fat}g
+                            </p>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <span className="font-display text-lg text-foreground tabular-nums">
+                              {meal.calories}
+                            </span>
+                            <span className="block font-mono text-[10px] text-muted-foreground">kcal</span>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Right: 7-Day Rhythm + Direct Workspaces */}
+        <aside className="lg:col-span-5 space-y-6">
+          <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Weekly Energy Cadence
+                </p>
+                <h3 className="font-display text-xl font-normal text-foreground mt-0.5">
+                  7-Day Rhythm
+                </h3>
+              </div>
+              <Link href="/analytics" className="text-xs font-semibold text-primary hover:underline">
+                12 Charts &rarr;
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-7 gap-2 items-end h-36 pt-3">
+              {weeklyBars.map((bar) => {
+                const heightPct = Math.max(8, Math.round((bar.calories / maxWeeklyCal) * 100));
+                const isSelected = bar.dayKey === selectedDate;
+                return (
+                  <button
+                    key={bar.dayKey}
+                    type="button"
+                    onClick={() => setSelectedDate(bar.dayKey)}
+                    title={`${bar.dayKey}: ${bar.calories} kcal`}
+                    className="flex flex-col items-center justify-end h-full gap-1.5 group cursor-pointer"
+                  >
+                    <span className="font-mono text-[9px] text-muted-foreground tabular-nums">
+                      {bar.calories > 0 ? bar.calories : "—"}
+                    </span>
+                    <div className="w-full max-w-[24px] flex-1 flex items-end">
+                      <div
+                        className={clsx(
+                          "w-full rounded-t-md transition-all",
+                          isSelected
+                            ? "bg-[#D96B27]"
+                            : "bg-[#183E32]/25 dark:bg-[#9AD18B]/30 group-hover:bg-[#183E32]/55"
+                        )}
+                        style={{ height: `${heightPct}%` }}
+                      />
+                    </div>
+                    <span
+                      className={clsx(
+                        "font-mono text-[10px] tabular-nums",
+                        isSelected ? "font-bold text-foreground" : "text-muted-foreground"
+                      )}
+                    >
+                      {bar.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Direct Workspace Shortcuts */}
+          <div className="rounded-2xl border border-border bg-secondary/40 p-5 space-y-2.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              Continue Exploring
+            </p>
+            <Link
+              href="/meal-lab"
+              className="flex items-center justify-between rounded-xl bg-card border border-border p-3.5 hover:border-primary/40 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <FlaskConical className="h-4 w-4 text-[#D96B27]" />
+                <div>
+                  <p className="text-xs font-semibold text-foreground">Portion Lab &amp; 25 Scenarios</p>
+                  <p className="text-[11px] text-muted-foreground">Test chapati, rice &amp; oil shifts</p>
+                </div>
+              </div>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            </Link>
+            <Link
+              href="/foods"
+              className="flex items-center justify-between rounded-xl bg-card border border-border p-3.5 hover:border-primary/40 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <Utensils className="h-4 w-4 text-[#186A4D]" />
+                <div>
+                  <p className="text-xs font-semibold text-foreground">Food Explorer (30 Base Foods)</p>
+                  <p className="text-[11px] text-muted-foreground">Browse verified culinary imagery</p>
+                </div>
+              </div>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            </Link>
+            <Link
+              href="/compare"
+              className="flex items-center justify-between rounded-xl bg-card border border-border p-3.5 hover:border-primary/40 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <GitCompare className="h-4 w-4 text-[#6E5BB5]" />
+                <div>
+                  <p className="text-xs font-semibold text-foreground">Meal &amp; Day Comparison</p>
+                  <p className="text-[11px] text-muted-foreground">Compare servings or 100g density</p>
+                </div>
+              </div>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            </Link>
+          </div>
+        </aside>
+      </div>
+
+      {/* Slot Quick Add Dialog */}
       <Dialog
-        isOpen={!!addModalSlot}
+        isOpen={addModalSlot !== null}
         onClose={() => setAddModalSlot(null)}
-        title={`Log ${addModalSlot ? addModalSlot.charAt(0).toUpperCase() + addModalSlot.slice(1) : "Meal"}`}
+        title={`Add to ${addModalSlot || "Diary"}`}
       >
         <form onSubmit={handleQuickSlotAdd} className="space-y-4">
           <Input
-            label="Food or Meal Name"
-            placeholder="e.g., Poha with Peanuts"
+            label="Meal Description"
+            placeholder="e.g., Paneer Bhurji & 2 Phulkas"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             required
@@ -511,7 +602,7 @@ export const TodayDashboard: React.FC = () => {
               required
             />
             <Input
-              label="Carbs (g)"
+              label="Carbohydrates (g)"
               type="number"
               min={0}
               step="0.1"
@@ -529,90 +620,54 @@ export const TodayDashboard: React.FC = () => {
               required
             />
           </div>
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setAddModalSlot(null)}>
               Cancel
             </Button>
-            <Button type="submit">Save Entry</Button>
+            <Button type="submit">Log Meal</Button>
           </div>
         </form>
       </Dialog>
 
-      {/* Reset Demo Confirmation */}
-      <Dialog
-        isOpen={resetConfirmOpen}
-        onClose={() => setResetConfirmOpen(false)}
-        title="Reset Guest Demo Workspace?"
-      >
-        <div className="space-y-4 text-xs text-muted-foreground">
-          <p>
-            This restores the original 30-day synthetic meal history, default targets, and planned
-            meals stored in this browser.
-          </p>
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => setResetConfirmOpen(false)}>
-              Cancel
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                resetDemo();
-                setResetConfirmOpen(false);
-                addToast({
-                  type: "info",
-                  title: "Demo reset",
-                  description: "Restored original 30-day dataset.",
-                });
-              }}
-            >
-              Confirm Reset
-            </Button>
-          </div>
-        </div>
-      </Dialog>
-
-      {/* 60-Second Guided Product Tour */}
-      <Dialog
-        isOpen={tourOpen}
-        onClose={() => {
-          setTourOpen(false);
-          setTourCompleted(true);
-        }}
-        title="60-Second Interactive Product Tour"
-      >
-        <div className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            Jump to any flagship capability in one click. All demo edits remain local to your
-            browser.
-          </p>
-          <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
-            {TOUR_STEPS.map((step) => (
-              <Link
-                key={step.title}
-                href={step.href}
-                onClick={() => {
-                  setTourCompleted(true);
-                  setTourOpen(false);
-                }}
-                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-secondary/50 p-3 hover:bg-secondary transition-colors"
-              >
-                <div>
-                  <p className="text-xs font-semibold text-foreground">{step.title}</p>
-                  <p className="text-[11px] text-muted-foreground">{step.desc}</p>
-                </div>
-                <Badge variant="neutral">Go</Badge>
-              </Link>
-            ))}
-          </div>
-          <div className="flex justify-end pt-2">
-            <Button
-              size="sm"
+      {/* Guided Tour Dialog */}
+      <Dialog isOpen={tourOpen} onClose={() => setTourOpen(false)} title="60-Second Product Walkthrough">
+        <div className="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1">
+          {TOUR_STEPS.map((step) => (
+            <Link
+              key={step.title}
+              href={step.href}
               onClick={() => {
                 setTourCompleted(true);
                 setTourOpen(false);
               }}
+              className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card p-3 hover:bg-secondary/60 transition-colors"
             >
-              Done
+              <div>
+                <p className="text-xs font-semibold text-foreground">{step.title}</p>
+                <p className="text-[11px] text-muted-foreground mt-0.5">{step.desc}</p>
+              </div>
+              <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+            </Link>
+          ))}
+        </div>
+      </Dialog>
+
+      {/* Reset Demo Dialog */}
+      <Dialog isOpen={resetConfirmOpen} onClose={() => setResetConfirmOpen(false)} title="Reset Guest Demo?">
+        <div className="space-y-4">
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            This clears locally added meals, portion changes, planner edits, and hydration updates, restoring the original 30-day synthetic dataset.
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setResetConfirmOpen(false)}>Cancel</Button>
+            <Button
+              onClick={() => {
+                resetDemo();
+                setResetConfirmOpen(false);
+                addToast({ type: "info", title: "Demo restored", description: "Original fixtures restored." });
+              }}
+            >
+              Reset Demo
             </Button>
           </div>
         </div>

@@ -30,6 +30,15 @@ import { clsx } from "clsx";
 
 type WindowDays = 7 | 14 | 30;
 
+const ATELIER_TOOLTIP_STYLE: React.CSSProperties = {
+  backgroundColor: "#0F211B",
+  borderColor: "#254438",
+  borderRadius: "12px",
+  color: "#FAF9F5",
+  fontSize: "12px",
+  boxShadow: "0 12px 30px rgba(0,0,0,0.22)",
+};
+
 export const AnalyticsStudio: React.FC = () => {
   const {
     isDemoMode,
@@ -248,39 +257,47 @@ export const AnalyticsStudio: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="editorial-card p-4">
-          <p className="text-xs text-muted-foreground">{windowDays}-Day Avg Energy</p>
-          <p className="font-display text-2xl font-semibold text-foreground tabular-nums mt-1">
-            {avgCalories.toLocaleString()} kcal
+      {/* Unified Obsidian Atelier Summary Ribbon */}
+      <div className="rounded-3xl bg-[#0F211B] text-[#FAF9F5] border border-[#1E3B30] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/12 overflow-hidden">
+        <div className="p-5 sm:p-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9AD18B]">
+            {windowDays}-Day Avg Energy
           </p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="font-display text-3xl font-normal text-white tabular-nums mt-1">
+            {avgCalories.toLocaleString()} <span className="text-xs font-mono text-white/60">kcal</span>
+          </p>
+          <p className="font-mono text-[11px] text-white/60 mt-1">
             Target: {activeProfile.calorieTarget.toLocaleString()} kcal
           </p>
         </div>
-        <div className="editorial-card p-4">
-          <p className="text-xs text-muted-foreground">{windowDays}-Day Avg Protein</p>
-          <p className="font-display text-2xl font-semibold text-foreground tabular-nums mt-1">
-            {avgProtein} g
+        <div className="p-5 sm:p-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9AD18B]">
+            {windowDays}-Day Avg Protein
           </p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="font-display text-3xl font-normal text-white tabular-nums mt-1">
+            {avgProtein} <span className="text-xs font-mono text-white/60">g</span>
+          </p>
+          <p className="font-mono text-[11px] text-white/60 mt-1">
             Target: {activeProfile.proteinTarget} g
           </p>
         </div>
-        <div className="editorial-card p-4">
-          <p className="text-xs text-muted-foreground">Meals Logged ({windowDays}d)</p>
-          <p className="font-display text-2xl font-semibold text-foreground tabular-nums mt-1">
+        <div className="p-5 sm:p-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F49A55]">
+            Meals Logged ({windowDays}d)
+          </p>
+          <p className="font-display text-3xl font-normal text-white tabular-nums mt-1">
             {windowMeals.length}
           </p>
-          <p className="text-[11px] text-muted-foreground">Shared diary records</p>
+          <p className="font-mono text-[11px] text-white/60 mt-1">Shared diary records</p>
         </div>
-        <div className="editorial-card p-4">
-          <p className="text-xs text-muted-foreground">Active Days</p>
-          <p className="font-display text-2xl font-semibold text-foreground tabular-nums mt-1">
+        <div className="p-5 sm:p-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#B9AFE7]">
+            Active Days
+          </p>
+          <p className="font-display text-3xl font-normal text-white tabular-nums mt-1">
             {dailySeries.filter((d) => d.mealCount > 0).length} / {dailySeries.length}
           </p>
-          <p className="text-[11px] text-muted-foreground">Days with &ge; 1 entry</p>
+          <p className="font-mono text-[11px] text-white/60 mt-1">Days with &ge; 1 entry</p>
         </div>
       </div>
 
@@ -334,7 +351,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <ReferenceLine
                     y={activeProfile.calorieTarget}
                     stroke="#183E32"
@@ -370,7 +387,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <ReferenceLine y={activeProfile.proteinTarget} stroke="#D96B27" strokeDasharray="4 4" />
                   <Bar dataKey="protein" name="Protein (g)" fill="#1B6B50" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                 </BarChart>
@@ -390,7 +407,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Line type="linear" dataKey="carbs" name="Carbs (g)" stroke="#B87D14" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
@@ -409,7 +426,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Line type="linear" dataKey="fat" name="Fat (g)" stroke="#6E5BB5" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
@@ -438,7 +455,7 @@ export const AnalyticsStudio: React.FC = () => {
                       <Cell key={entry.name} fill={entry.fill} />
                     ))}
                   </Pie>
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
@@ -457,7 +474,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="week" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Bar dataKey="avgCalories" name="Avg kcal/day" fill="#183E32" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
@@ -476,7 +493,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <ReferenceLine y={0} stroke="#627057" />
                   <Bar dataKey="variance" name="Variance (kcal)" isAnimationActive={false}>
                     {dailySeries.map((entry) => (
@@ -503,7 +520,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="slot" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Bar dataKey="calories" name="Calories (kcal)" fill="#F49A55" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
@@ -560,7 +577,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Area type="linear" dataKey="fiber" name="Fiber (g)" stroke="#4F772D" fill="#B6D7A8" fillOpacity={0.4} strokeWidth={2} isAnimationActive={false} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -590,7 +607,7 @@ export const AnalyticsStudio: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                     <XAxis dataKey="dayKey" tickFormatter={(v) => String(v).slice(5)} tick={{ fontSize: 11 }} />
                     <YAxis domain={["dataMin - 2", "dataMax + 2"]} tick={{ fontSize: 11 }} />
-                    <Tooltip />
+                    <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                     <Line type="linear" dataKey="weightKg" name="Weight (kg)" stroke="#1F7A8C" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -610,7 +627,7 @@ export const AnalyticsStudio: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,130,115,0.2)" />
                   <XAxis type="number" tick={{ fontSize: 11 }} />
                   <YAxis type="category" dataKey="name" width={135} tick={{ fontSize: 10 }} />
-                  <Tooltip />
+                  <Tooltip contentStyle={ATELIER_TOOLTIP_STYLE} itemStyle={{ color: "#FAF9F5" }} labelStyle={{ color: "#9AD18B", fontWeight: 600 }} />
                   <Bar dataKey="calories" name="Total kcal" fill="#183E32" radius={[0, 6, 6, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
