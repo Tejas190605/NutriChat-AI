@@ -31,9 +31,15 @@ const securityHeaders = [
   },
 ];
 
+const isVercel = Boolean(process.env.VERCEL);
+
 const nextConfig = {
-  output: "standalone",
-  outputFileTracingRoot: __dirname,
+  ...(isVercel
+    ? {}
+    : {
+        output: "standalone",
+        outputFileTracingRoot: __dirname,
+      }),
   reactStrictMode: true,
   images: {
     remotePatterns: [
