@@ -1,8 +1,9 @@
 {
   "version": 2,
+  "installCommand": "cd frontend && npm ci",
   "buildCommand": "cd frontend && npm run build",
   "outputDirectory": "frontend/.next",
-  "framework": "nextjs",
+  "framework": null,
   "headers": [
     {
       "source": "/(.*)",
