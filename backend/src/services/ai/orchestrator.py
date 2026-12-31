@@ -4,6 +4,7 @@ from uuid import UUID
 import structlog
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.config.settings import settings
 from src.services.ai.fallback_provider import FallbackProvider
 from src.services.ai.gemini_provider import CircuitBreakerOpenError, GeminiProvider
 from src.services.ai.interfaces import LLMProvider
@@ -74,7 +75,7 @@ class AIOrchestrator:
         active_version = await self.prompt_service.get_active_prompt("coaching_agent")
 
         system_prompt = "You are a professional nutrition and fitness coach. Help the user log meals and track health targets."
-        model_name = "gemini-1.5-flash"
+        model_name = settings.GEMINI_MODEL
         prompt_version_id = None
 
         if active_version:

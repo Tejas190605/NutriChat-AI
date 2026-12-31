@@ -59,6 +59,14 @@ services:
         generateValue: true
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: REGISTRATION_INVITE_CODE
+        sync: false
+      - key: VISION_UPLOADS_PER_HOUR
+        value: "20"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
       - key: CLOUDINARY_URL
         sync: false
       - key: FACEBOOK_APP_SECRET
@@ -69,6 +77,8 @@ services:
         sync: false
       - key: WHATSAPP_ACCESS_TOKEN
         sync: false
+      - key: WHATSAPP_GRAPH_API_VERSION
+        value: v22.0
 
   # Next.js 15 Frontend Web Service
   - type: web

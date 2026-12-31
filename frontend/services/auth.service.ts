@@ -11,6 +11,7 @@ export interface RegisterPayload {
   password: string;
   full_name?: string;
   phone_number?: string;
+  invite_code?: string;
 }
 
 export const authService = {
@@ -35,6 +36,7 @@ export const authService = {
     const response = await apiClient.post("/auth/register", {
       email: payload.email,
       password: payload.password,
+      ...(payload.invite_code ? { invite_code: payload.invite_code } : {}),
     });
     return response.data;
   },

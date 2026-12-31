@@ -19,7 +19,7 @@ class WhatsAppClient:
         self.access_token = raw_token
 
         self.is_mock = not self.access_token or self.access_token == "dev_whatsapp_access_token"
-        self.graph_version = "v20.0"
+        self.graph_version = (settings.WHATSAPP_GRAPH_API_VERSION or "v22.0").strip()
         self.base_url = f"https://graph.facebook.com/{self.graph_version}/{self.phone_number_id}"
         self.headers = {
             "Authorization": f"Bearer {self.access_token}",
@@ -87,14 +87,22 @@ class WhatsAppClient:
                 except Exception:
                     error_info = {"raw_text": resp.text[:200]}
 
+                err_code = error_info.get("code")
+                hint = None
+                if err_code == 131030:
+                    hint = "Recipient phone number is not in the Meta test-number allowed list."
+                elif err_code == 190:
+                    hint = "WhatsApp access token is expired or invalid; regenerate a System User or temporary token."
+
                 logger.error(
                     "Meta WhatsApp API call failed",
                     status_code=resp.status_code,
                     error_message=error_info.get("message"),
                     error_type=error_info.get("type"),
-                    error_code=error_info.get("code"),
+                    error_code=err_code,
                     error_subcode=error_info.get("error_subcode"),
                     fbtrace_id=error_info.get("fbtrace_id"),
+                    action_hint=hint,
                     phone_number_id=self.phone_number_id,
                     recipient_masked=f"***{str(payload.get('to', ''))[-4:]}",
                 )

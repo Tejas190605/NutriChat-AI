@@ -66,10 +66,17 @@ class Settings(BaseSettings):
     FACEBOOK_VERIFY_TOKEN: str = Field(default="dev_facebook_verify_token")
     WHATSAPP_PHONE_NUMBER_ID: str = Field(default="dev_phone_number_id")
     WHATSAPP_ACCESS_TOKEN: str = Field(default="dev_whatsapp_access_token")
+    WHATSAPP_GRAPH_API_VERSION: str = Field(default="v22.0")
 
     # AI & Media Storage APIs
     GEMINI_API_KEY: str = Field(default="dev_gemini_key")
+    GEMINI_MODEL: str = Field(default="gemini-2.5-flash")
     CLOUDINARY_URL: str = Field(default="cloudinary://dev_key:dev_secret@dev_cloud")
+
+    # Public Access & Abuse Controls
+    REGISTRATION_INVITE_CODE: str = Field(default="")
+    VISION_UPLOADS_PER_HOUR: int = Field(default=20)
+    MAX_UPLOAD_SIZE_MB: int = Field(default=10)
 
     # Legal / Support Contact
     SUPPORT_EMAIL: str = Field(default="support@nutrichat.example")

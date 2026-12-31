@@ -8,6 +8,11 @@ class UserRegisterRequest(BaseModel):
     password: str = Field(
         ..., min_length=8, max_length=100, description="User password"
     )
+    invite_code: str | None = Field(
+        default=None,
+        max_length=100,
+        description="Optional invitation code when private tester registration is enabled",
+    )
 
 
 class UserLoginRequest(BaseModel):

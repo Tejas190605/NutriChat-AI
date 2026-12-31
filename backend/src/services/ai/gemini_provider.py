@@ -150,7 +150,7 @@ class GeminiProvider(LLMProvider):
         # Prepare payload logic with real SDK
         async def _call_gemini() -> str:
             model = self.client.GenerativeModel(
-                model_name="gemini-1.5-flash",
+                model_name=settings.GEMINI_MODEL,
                 system_instruction=system_prompt,
             )
             # Compile messages history if present
@@ -240,7 +240,7 @@ class GeminiProvider(LLMProvider):
             )
 
         async def _call_gemini_multimodal() -> str:
-            model = self.client.GenerativeModel(model_name="gemini-1.5-flash")
+            model = self.client.GenerativeModel(model_name=settings.GEMINI_MODEL)
 
             # Prepare image payload
             image_part = {}

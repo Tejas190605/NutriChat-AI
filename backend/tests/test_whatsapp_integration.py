@@ -240,7 +240,7 @@ async def test_whatsapp_client_token_cleaning_and_diagnostics(monkeypatch) -> No
     assert diag["token_length"] == len("EAAG1234567890TestToken")
     assert diag["unexpected_token_prefix"] is False
     assert diag["phone_number_id_present"] is True
-    assert diag["graph_api_version"] == "v20.0"
+    assert diag["graph_api_version"] == "v22.0"
     assert diag["phone_number_id"] == "1194867223712296"
 
 

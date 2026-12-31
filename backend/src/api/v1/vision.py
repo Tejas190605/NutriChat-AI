@@ -4,8 +4,10 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.api.v1.deps import get_current_user
+from src.config.settings import settings
 from src.db.session import get_async_session
 from src.models.user import User
+from src.services.redis_client import get_redis_client
 from src.services.vision.pipeline import ImageUploadPipeline
 from src.services.vision.tasks import process_food_image
 
@@ -39,7 +41,30 @@ async def upload_food_image(
         )
 
     try:
+        # Per-user hourly upload rate limit to prevent Gemini/storage abuse
+        try:
+            redis_client = get_redis_client()
+            rate_key = f"ratelimit:vision:{current_user.id}"
+            count = await redis_client.incr(rate_key)
+            if count == 1:
+                await redis_client.expire(rate_key, 3600)
+            if count > settings.VISION_UPLOADS_PER_HOUR:
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail=f"Upload limit reached ({settings.VISION_UPLOADS_PER_HOUR}/hour). Please try again shortly.",
+                )
+        except HTTPException:
+            raise
+        except Exception:
+            pass
+
         content = await file.read()
+        max_bytes = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
+        if len(content) > max_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=f"Image exceeds maximum allowed size of {settings.MAX_UPLOAD_SIZE_MB} MB.",
+            )
         pipeline = ImageUploadPipeline(db)
 
         # 1. Run upload pipeline (preprocessing, upload, database log creation)
@@ -61,6 +86,8 @@ async def upload_food_image(
             "predictions": analysis_res.get("predictions", []),
         }
 
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

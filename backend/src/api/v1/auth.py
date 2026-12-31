@@ -1,9 +1,11 @@
+import hmac
 from typing import Any
 
 import structlog
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.config.settings import settings
 from src.db.session import get_async_session
 from src.schemas.auth import (
     TokenRefreshRequest,
@@ -29,6 +31,15 @@ async def register(
     db: AsyncSession = Depends(get_async_session),
 ) -> Any:
     """Creates a new user record with hashed password credentials."""
+    expected_code = settings.REGISTRATION_INVITE_CODE.strip()
+    if expected_code:
+        provided_code = (payload.invite_code or "").strip()
+        if not provided_code or not hmac.compare_digest(provided_code, expected_code):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="A valid invitation code is required to register.",
+            )
+
     auth_service = AuthService(db)
     try:
         user = await auth_service.register_user(payload.email, payload.password)
